@@ -1,0 +1,102 @@
+{
+ "contents": {
+  "twoColumnWatchNextResults": {
+   "results": {
+    "results": {
+     "contents": [
+      {
+       "videoPrimaryInfoRenderer": {
+        "title": {
+         "runs": [
+          {
+           "text": "An invented jungle mix"
+          }
+         ]
+        },
+        "dateText": {
+         "simpleText": "Apr 20, 2025"
+        }
+       }
+      },
+      {
+       "videoSecondaryInfoRenderer": {
+        "owner": {
+         "videoOwnerRenderer": {
+          "title": {
+           "runs": [
+            {
+             "text": "Invented Channel",
+             "navigationEndpoint": {
+              "browseEndpoint": {
+               "browseId": "UC0000000000000000000000"
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        "attributedDescription": {
+         "content": "Mixed on two machines.\n\n00:00 - Artist A - First song\n01:59 - Artist B - Second song\n05:32 - Artist C - Third song\n20:00 - Artist A - Last song"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "playerOverlays": {
+  "playerOverlayRenderer": {
+   "decoratedPlayerBarRenderer": {
+    "decoratedPlayerBarRenderer": {
+     "playerBar": {
+      "multiMarkersPlayerBarRenderer": {
+       "markersMap": [
+        {
+         "key": "DESCRIPTION_CHAPTERS",
+         "value": {
+          "chapters": [
+           {
+            "chapterRenderer": {
+             "title": {
+              "simpleText": "Artist A - First song"
+             },
+             "timeRangeStartMillis": 0
+            }
+           },
+           {
+            "chapterRenderer": {
+             "title": {
+              "simpleText": "Artist B - Second song"
+             },
+             "timeRangeStartMillis": 119000
+            }
+           },
+           {
+            "chapterRenderer": {
+             "title": {
+              "simpleText": "Artist C - Third song"
+             },
+             "timeRangeStartMillis": 332000
+            }
+           },
+           {
+            "chapterRenderer": {
+             "title": {
+              "simpleText": "Artist A - Last song"
+             },
+             "timeRangeStartMillis": 1200000
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

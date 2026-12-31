@@ -1,0 +1,1 @@
+{ "identifier": "panel", "windows": ["panel"], "permissions": ["core:default", "allow-command", "allow-show-player", "allow-save-log"] }

@@ -1,0 +1,56 @@
+# Builds TAORUS for Linux and puts it on the page "Releases", with the script that installs it.
+# It runs when something reaches the branch main, or by hand (Actions, "Linux release", "Run workflow").
+# A version that is already released is not built again: raise it with `node scripts/version.mjs set`.
+name: Linux release
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: linux-release }
+
+jobs:
+  linux:
+    # What is built here runs on systems of the same age or newer, not on older ones. GitHub retires 22.04 in March 2027.
+    # install.sh checks for the same age (glibc 2.39), so change both together.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: |
+          v=$(cat VERSION); echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then echo "Version $v is already released."; else echo "new=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.version.outputs.new
+        uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - if: steps.version.outputs.new
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev patchelf file xdg-utils \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-pulseaudio gstreamer1.0-gl
+          rustup toolchain install stable --profile minimal && rustup default stable
+          npm ci
+      - if: steps.version.outputs.new
+        run: npm run check && npm test && cargo test --workspace --locked
+      - if: steps.version.outputs.new
+        run: npx tauri build --bundles appimage
+        env: { APPIMAGE_EXTRACT_AND_RUN: 1 }
+      - if: steps.version.outputs.new
+        run: |
+          mkdir out
+          cp target/release/bundle/appimage/*.AppImage out/taorus-linux-x86_64.AppImage
+          cp src-tauri/icons/128x128.png out/taorus.png
+          cp install.sh out/install.sh
+          (cd out && sha256sum taorus* > SHA256SUMS)
+          cat > notes.md <<END
+          Unofficial client, for testing on Linux. Install or update:
+
+          \`\`\`sh
+          curl -fsSL https://github.com/$GITHUB_REPOSITORY/releases/latest/download/install.sh | sh
+          \`\`\`
+
+          What works on Linux, and what does not: docs/LINUX.md. What changed: CHANGELOG.md.
+          END
+          gh release create "${{ steps.version.outputs.tag }}" out/* --target "$GITHUB_SHA" --title "TAORUS $(cat VERSION)" --notes-file notes.md

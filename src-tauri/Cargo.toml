@@ -1,0 +1,47 @@
+[package]
+name = "taorus"
+description = "An unofficial desktop client for YouTube Music and TIDAL"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+# Serves the built interface from inside the program. `tauri build` turns it on.
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+taorus-core = { path = "../crates/core" }
+tauri = { version = "2.13", features = [] }
+tokio = { version = "1", features = ["sync", "time"] }
+# Opens a printed source in the person's own browser.
+open = "5"
+# The listener's own keys for research lie in the system's vault: the Credential
+# Manager on Windows, the Keychain on macOS, the Secret Service on Linux.
+keyring = { version = "3", default-features = false, features = ["windows-native", "apple-native", "sync-secret-service", "crypto-rust"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Must match the version Tauri itself uses.
+webkit2gtk = "3"
+gtk = "0.19"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+
+# Fetches covers whose host does not let a web page draw with them, over the
+# system's own encryption, so nothing extra has to be compiled there.
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+
+# To place the picture of a music video in our window. Must match Tauri's versions.
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Performance", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSView"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSBundle", "NSDictionary", "NSGeometry", "NSString"] }

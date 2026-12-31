@@ -1,0 +1,39 @@
+{
+  "name": "taorus",
+  "private": true,
+  "version": "0.16.0+0",
+  "type": "module",
+  "scripts": {
+    "bridge": "esbuild bridge/src/youtube/index.ts bridge/src/tidal/index.ts bridge/src/deezer/index.ts bridge/src/spotify/index.ts bridge/src/apple/index.ts --bundle --format=iife --target=es2020 --outdir=bridge/dist --entry-names=[dir] --charset=ascii",
+    "dev": "npm run bridge && vite",
+    "build": "npm run bridge && vite build",
+    "version:check": "node scripts/version.mjs",
+    "check": "node scripts/version.mjs && tsc --noEmit -p bridge && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:profiles": "node ui/test/profiles.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@tauri-apps/api": "^2.13.0",
+    "three": "^0.188.0"
+  }
+}

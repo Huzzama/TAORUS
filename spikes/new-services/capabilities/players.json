@@ -1,0 +1,20 @@
+{
+  "identifier": "players",
+  "description": "The hidden pages may only report state. They cannot call anything else.",
+  "windows": [
+    "spotify",
+    "apple",
+    "deezer"
+  ],
+  "local": false,
+  "remote": {
+    "urls": [
+      "https://open.spotify.com/*",
+      "https://music.apple.com/*",
+      "https://www.deezer.com/*"
+    ]
+  },
+  "permissions": [
+    "allow-report"
+  ]
+}

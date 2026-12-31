@@ -1,0 +1,23 @@
+/* Shared foundation: behaviour and accessibility only. Every look belongs to a profile. */
+*, *::before, *::after { box-sizing: border-box; }
+:root { color-scheme: dark; }
+:root[data-theme='light'] { color-scheme: light; }
+/* Large players lie on a cover or its colour, so a theme does not reach into them. */
+:where([data-theme]) .onpicture { color: #fff; --t-ink: #fff; --text: #fff; --on-text: #111; --muted: #ffffffc4; --accent: #fff; --action: #fff; --on-action: #111; --hover: #ffffff1f; --selected: #ffffff24; --picked: #ffffff38; --line: #ffffff24; --field: #ffffff1f; --focus: #fff; --slider-fill: #fff; --slider-rest: #ffffff40; --tools: #ffffffd9; --tools-on: #fff; --tools-hover: #ffffff24; --art-empty: #ffffff17; --panel: #151515; color-scheme: dark; }
+html, body, #app { height: 100%; margin: 0; }
+body { background: #0b0b0b; color: #f3f1ec; overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+button:disabled { cursor: default; }
+li:has(> .hit:enabled) { cursor: pointer; }
+input { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus, #fff); outline-offset: 2px; }
+.clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.time { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, currentColor 28%, transparent) transparent; }
+/* Set by App.svelte while another window has the listener's attention. */
+html.away .moving i { animation-play-state: paused !important; }

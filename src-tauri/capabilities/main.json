@@ -1,0 +1,9 @@
+{
+  "identifier": "main",
+  "description": "TAORUS's own interface.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:default",
+    "allow-get-state", "allow-request", "allow-select-provider", "allow-show-player", "allow-reload-player", "allow-change-settings", "allow-save-report", "allow-place-video", "allow-fullscreen", "allow-cover", "allow-facts", "allow-forget-facts", "allow-research", "allow-research-ready", "allow-research-key", "allow-photos", "allow-photograph", "allow-open-page", "allow-measure-start", "allow-measure-note", "allow-measure-stop", "allow-measure-save"
+  ]
+}

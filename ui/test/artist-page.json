@@ -1,0 +1,142 @@
+{
+ "data": [
+  {
+   "data": {
+    "sections": [
+     {
+      "id": "h",
+      "itemKind": "artistDetailHeader",
+      "items": [
+       {
+        "id": "966309175",
+        "title": "Post Malone",
+        "contentDescriptor": {
+         "kind": "artist",
+         "identifiers": {
+          "storeAdamID": "966309175"
+         },
+         "url": "https://music.apple.com/us/artist/post-malone/966309175"
+        },
+        "artistLogo": {
+         "dictionary": {
+          "bgColor": "d5d4d2",
+          "hasP3": true,
+          "height": 804,
+          "textColor1": "0f1e4c",
+          "textColor2": "0f2363",
+          "textColor3": "374267",
+          "textColor4": "374679",
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/f9/d3/ec/f9d3ec3c-ae5b-33d8-a0f4-969002599475/00cf2012-8317-4e66-9ac6-06be044ed813.png/{w}x{h}{c}.{f}",
+          "width": 2863
+         },
+         "cropStyle": "bb"
+        },
+        "wideArtwork": {
+         "dictionary": {
+          "bgColor": "000000",
+          "hasP3": false,
+          "height": 2160,
+          "textColor1": "f4ab8f",
+          "textColor2": "d99a75",
+          "textColor3": "c38972",
+          "textColor4": "ae7b5e",
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/Features118/v4/f7/41/1e/f7411e89-6b55-811a-2d75-2adc5d9d3e0d/pr_source.png/{w}x{h}{c}.{f}",
+          "width": 4320
+         },
+         "cropStyle": "sr"
+        },
+        "wideVideoArtwork": {
+         "dictionary": {
+          "motionArtistFullscreen16x9": {
+           "previewFrame": {
+            "bgColor": "40585a",
+            "hasP3": false,
+            "height": 2160,
+            "textColor1": "d3f6ea",
+            "textColor2": "b6ebf7",
+            "textColor3": "b5d6cd",
+            "textColor4": "9eced7",
+            "url": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/f4/b2/65/f4b26534-49fa-97f8-12ae-cea07432af69/Job8b7b4da3-ea3c-4fec-b268-72e64d51cc8a-173405842-PreviewImage_preview_image_nonvideo_sdr-Time1723214002107.png/{w}x{h}{c}.{f}",
+            "width": 3840
+           },
+           "video": "https://mvod.itunes.apple.com/itunes-assets/HLSMusic211/v4/d9/5d/31/d95d3170-bb2b-33cd-5a22-60b5cd86e167/P895723399_default.m3u8"
+          },
+          "motionArtistWide16x9": {
+           "previewFrame": {
+            "bgColor": "40585a",
+            "hasP3": false,
+            "height": 2160,
+            "textColor1": "d3f6ea",
+            "textColor2": "b6ebf7",
+            "textColor3": "b5d6cd",
+            "textColor4": "9eced7",
+            "url": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/4e/bc/be/4ebcbea2-96ca-422b-bb4e-a01fc48bc6f7/Job2e064be4-ec4a-4973-aa2d-0106c70ab797-173405810-PreviewImage_preview_image_nonvideo_sdr-Time1723213999555.png/{w}x{h}{c}.{f}",
+            "width": 3840
+           },
+           "video": "https://mvod.itunes.apple.com/itunes-assets/HLSMusic221/v4/8e/4d/68/8e4d6834-a339-90a9-5067-1ec5e3eb343b/P895726033_default.m3u8"
+          }
+         },
+         "cropStyle": "sr"
+        }
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "itemKind": "calendarEventLockup",
+      "items": [
+       {
+        "id": "ce.ed13505e-f7d5-4457-8025-d1824d001ef8",
+        "title": "Salt Lake City",
+        "subtitle": "Delta Center · Thu, Dec 31 · 10 PM",
+        "artwork": {
+         "date": "2027-01-01T05:00:00Z",
+         "timeZone": "America/Denver"
+        },
+        "contentDescriptor": {
+         "kind": "concert",
+         "identifiers": {
+          "storeAdamID": "ce.ed13505e-f7d5-4457-8025-d1824d001ef8"
+         },
+         "url": "https://music.apple.com/us/concerts/ce.ed13505e-f7d5-4457-8025-d1824d001ef8"
+        }
+       },
+       {
+        "id": "ce.d29a6d50-d7bd-4d80-a9cb-91d9f841aa48",
+        "title": "Monterrey",
+        "subtitle": "Parque Fundidora · Sat, Mar 27 · 12 PM",
+        "artwork": {
+         "date": "2027-03-27T18:00:00Z",
+         "timeZone": "America/Mexico_City"
+        },
+        "contentDescriptor": {
+         "kind": "concert",
+         "identifiers": {
+          "storeAdamID": "ce.d29a6d50-d7bd-4d80-a9cb-91d9f841aa48"
+         },
+         "url": "https://music.apple.com/us/concerts/ce.d29a6d50-d7bd-4d80-a9cb-91d9f841aa48"
+        }
+       },
+       {
+        "id": "ce.a8737ff9-9f0f-4266-9c96-c81c3fca41c8",
+        "title": "Franklin",
+        "subtitle": "THE PARK AT HARLINSDALE FARM · Sun, Apr 11 · 12 PM",
+        "artwork": {
+         "date": "2027-04-11T17:00:00Z",
+         "timeZone": "America/Chicago"
+        },
+        "contentDescriptor": {
+         "kind": "concert",
+         "identifiers": {
+          "storeAdamID": "ce.a8737ff9-9f0f-4266-9c96-c81c3fca41c8"
+         },
+         "url": "https://music.apple.com/us/concerts/ce.a8737ff9-9f0f-4266-9c96-c81c3fca41c8"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

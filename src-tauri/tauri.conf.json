@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TAORUS",
+  "identifier": "dev.taorus.client",
+  "build": {
+    "frontendDist": "../ui/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: https://*.googleusercontent.com https://*.ggpht.com https://i.ytimg.com https://*.tidal.com https://cdn-images.dzcdn.net https://*.scdn.co https://*.spotifycdn.com https://*.mzstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src ipc: http://ipc.localhost https://lrclib.net https://upload.wikimedia.org https://thumb.wikimedia.org https://mvod.itunes.apple.com; media-src 'self' https://mvod.itunes.apple.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["appimage", "nsis", "dmg"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Music",
+    "shortDescription": "Desktop client for music services",
+    "linux": {
+      "appimage": { "bundleMediaFramework": true }
+    }
+  }
+}

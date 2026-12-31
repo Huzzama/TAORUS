@@ -1,0 +1,8 @@
+{
+  "identifier": "players",
+  "description": "The official pages may only send messages to the core. Nothing else is open to them.",
+  "windows": ["player-youtube-music", "player-tidal", "player-deezer", "player-spotify", "player-apple-music"],
+  "local": false,
+  "remote": { "urls": ["https://music.youtube.com/*", "https://tidal.com/*", "https://listen.tidal.com/*", "https://www.deezer.com/*", "https://open.spotify.com/*", "https://music.apple.com/*"] },
+  "permissions": ["allow-bridge-message"]
+}
