@@ -33,7 +33,7 @@ jobs:
           rustup toolchain install stable --profile minimal && rustup default stable
           npm ci
       - if: steps.version.outputs.new
-        run: npm run check && npm test && cargo test --workspace --locked
+        run: npm run check && npm run build && npm test && cargo test --workspace --locked
       - if: steps.version.outputs.new
         run: npx tauri build --bundles appimage
         env: { APPIMAGE_EXTRACT_AND_RUN: 1 }
