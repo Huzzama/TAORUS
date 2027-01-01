@@ -1,6 +1,6 @@
 // The place where objects are shown: one camera, two lights, one drawing loop.
 // It draws only while something moves, and never touches playback.
-import { AmbientLight, DirectionalLight, Group, PerspectiveCamera, Raycaster, Scene, Vector2, WebGLRenderer, type Intersection } from 'three';
+import { AmbientLight, DirectionalLight, Group, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, type Intersection, type Mesh, type Texture } from 'three';
 import type { Item } from '../../../shared';
 import { Cassette } from './objects/cassette';
 import { Cd } from './objects/cd';
@@ -9,6 +9,8 @@ import { Vinyl } from './objects/vinyl';
 import type { Sheet, Spot } from './paint';
 import type { Format } from './release';
 
+/** Something flat in the view, in pixels from its upper left corner: its middle and its size. */
+export interface Bounds { x: number; y: number; w: number; h: number; round: boolean }
 export interface Hit { act: string; play: Item | null }
 const FOV = 24, TAN = Math.tan((FOV * Math.PI) / 360);
 const MAKE = { vinyl: Vinyl, cd: Cd, cassette: Cassette };
@@ -22,11 +24,13 @@ export function lights() {
 
 export class Theater {
   #gl: WebGLRenderer; #scene = new Scene(); #camera = new PerspectiveCamera(FOV, 1, 0.4, 40);
-  #on: { prop: Prop; holder: Group; enter: Spring } | null = null;
+  #on: { prop: Prop; holder: Group; enter: Spring; wait: Texture[] | null } | null = null;
   /** The object that is making room for the next. There is never more than one. */
   #off: { prop: Prop; holder: Group; enter: Spring; pose: Pose } | null = null;
   #view = { x: new Spring(0, 40, 12.5), y: new Spring(0, 40, 12.5), d: new Spring(4, 40, 12.5) }; #placed = false;
   #tilt = { x: new Spring(0, 60, 15), y: new Spring(0, 60, 15) };
+  /** How long this screen shows one picture, in milliseconds, and since when only the record turns. */
+  #beat = 16; #asked = 0; #stirred = 0; #posed: Pose | null = null;
   #frame = 0; #last = 0; #drawn = 0; #seen = true; #dirty = true;
   #slow = 0; #scale = Math.min(2, devicePixelRatio || 1);
   #size = { w: 1, h: 1 };
@@ -39,6 +43,8 @@ export class Theater {
   constructor(canvas: HTMLCanvasElement, private look: Look, private lost: () => void) {
     this.#gl = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     this.#gl.setClearColor(0, 0);
+    // Asking for errors makes the page wait for the graphics driver, which works on other cores.
+    this.#gl.debug.checkShaderErrors = import.meta.env.DEV;
     canvas.addEventListener('webglcontextlost', this.#lose);
     this.#scene.add(...lights());
   }
@@ -60,10 +66,23 @@ export class Theater {
     enter.target = 0;
     holder.add(prop.root);
     this.#scene.add(holder);
-    this.#on = { prop, holder, enter };
+    const on = (this.#on = { prop, holder, enter, wait: null as Texture[] | null });
+    this.#prepare(on);
     if (settled) { const calm = this.calm; this.calm = true; this.#placed = false; prop.step(0, this.pose, this.now); this.calm = calm; }
     this.wake();
   }
+  /** The driver makes the programs beside the page, and the pictures go to the graphics card one by one.
+   *  All of it in the first picture held everything else up. */
+  #prepare(on: { holder: Group; wait: Texture[] | null }) {
+    const found = new Set<Texture>();
+    on.holder.traverse((o) => { for (const m of [(o as Mesh).material ?? []].flat()) for (const v of Object.values(m)) if ((v as Texture | null)?.isTexture && (v as Texture).image) found.add(v as Texture); });
+    on.wait = [...found]; on.holder.visible = false;
+    let made = false;
+    const done = () => { made = true; this.wake(); };
+    this.#made = () => made;
+    this.#gl.compileAsync(on.holder, this.#camera, this.#scene).then(done, done);
+  }
+  #made = () => true;
   reprint(content: Content) { this.#on?.prop.reprint(content, this.now); this.wake(); }
   mark(content: Content) { this.#on?.prop.mark(content, this.now); this.wake(); }
   hang(sheet: Sheet) { this.#on?.prop.hang?.(sheet); this.wake(); }
@@ -88,8 +107,13 @@ export class Theater {
 
   #tick = (t: number) => {
     this.#frame = 0;
-    // On fast displays, 60 pictures a second are plenty for something that turns, and half of them while the listener works in another window.
-    if (t - this.#drawn < (document.hasFocus() ? 14 : 30)) { this.#frame = requestAnimationFrame(this.#tick); return; }
+    const beat = t - this.#asked;
+    this.#asked = t;
+    if (beat > 3 && beat < 40) this.#beat += (beat - this.#beat) * 0.1;
+    if (this.pose !== this.#posed || this.hold) { this.#posed = this.pose; this.#stirred = t; }
+    // On fast displays, 60 pictures a second are plenty. While the record only turns, about 40 are, evenly spaced. On a usual display
+    // every third would be missing then, so it keeps its 60. And half of them while the listener works in another window.
+    if (t - this.#drawn < (!document.hasFocus() ? 30 : this.#beat < 10 && t - this.#stirred > 1600 ? 22 : 14)) { this.#frame = requestAnimationFrame(this.#tick); return; }
     const gap = t - this.#drawn, dt = clamp((t - this.#last) / 1000, 0, 0.1);
     this.#drawn = t; this.#last = t;
     if (this.#advance(dt)) this.#frame = requestAnimationFrame(this.#tick);
@@ -102,14 +126,19 @@ export class Theater {
     let moving = this.#dirty;
     this.#dirty = false;
     const on = this.#on, off = this.#off, w = (this.#view.d.value * TAN * 2) * this.#camera.aspect;
-    if (on) {
+    if (on?.wait) {
+      const next = on.wait.pop();
+      if (next) this.#gl.initTexture(next);
+      else if (this.#made()) { on.wait = null; on.holder.visible = true; }
+      moving = true;
+    } else if (on) {
       const h = this.hold;
       moving = on.prop.step(dt, h ? { ...this.pose, [h.what]: this.pose[h.what] + h.by } : this.pose, this.now) || moving;
       moving = on.enter.step(dt, this.calm) || moving;
       on.holder.position.x = on.enter.value * (w * 0.5 + 1.3);
-      const f = on.prop.frame(this.pose), d = Math.max(f.h / 2 / TAN, f.w / 2 / TAN / this.#camera.aspect) + (this.pose.extra ? 0.6 : 0.14), v = this.#view;
-      v.x.target = f.x; v.y.target = f.y; v.d.target = d;
-      if (!this.#placed) { v.x.value = f.x; v.y.value = f.y; v.d.value = d; this.#placed = true; }
+      const f = on.prop.frame(this.pose), d = Math.max(f.h / 2 / TAN, f.w / 2 / TAN / this.#camera.aspect) + (this.pose.extra ? 0.6 : 0.14), air = this.pose.out || this.pose.extra ? 1 : (this.look.air ?? 1), v = this.#view;
+      v.x.target = f.x; v.y.target = f.y; v.d.target = d * air;
+      if (!this.#placed) { v.x.value = f.x; v.y.value = f.y; v.d.value = d * air; this.#placed = true; }
       moving = [v.x, v.y, v.d].map((s) => s.step(dt, this.calm)).some(Boolean) || moving;
       // A disc can be quicker than the camera. It is never cut off by the edge.
       const [left, right] = this.pose.extra ? [0, 0] : (on.prop.reach?.() ?? [0, 0]), far = (Math.max(right - v.x.value, v.x.value - left) * 1.03) / (TAN * this.#camera.aspect);
@@ -123,7 +152,9 @@ export class Theater {
       moving = true;
     }
     if (this.calm) this.#tilt.x.target = this.#tilt.y.target = 0;
-    moving = [this.#tilt.x, this.#tilt.y].map((s) => s.step(dt, this.calm)).some(Boolean) || moving;
+    const leans = [this.#tilt.x, this.#tilt.y].map((s) => s.step(dt, this.calm)).some(Boolean);
+    if (leans || off || on?.wait) this.#stirred = performance.now();
+    moving = leans || moving;
     if (on) on.holder.rotation.set(this.#tilt.x.value, this.#tilt.y.value, 0);
     return moving;
   }
@@ -139,6 +170,17 @@ export class Theater {
     const list = spots ?? skins?.[found.face?.materialIndex ?? 0]?.spots ?? [];
     const spot = uv && list.find((s) => uv.x >= s.x && uv.x <= s.x + s.w && 1 - uv.y >= s.y && 1 - uv.y <= s.y + s.h);
     return { act, play: spot ? spot.play : null };
+  }
+  /** Where the record, disc or cassette is, or its cover while it is inside. Null while something made of paper or the list inside is read.
+   *  For a profile that puts something of its own around it. */
+  bounds(): Bounds | null {
+    const on = this.#on;
+    if (!on || on.wait || this.pose.extra) return null;
+    const c = on.prop.core(), out = c.out > 0.8 && this.pose.out, at = new Vector3(), f = this.pose.open ? on.prop.frame(this.pose) : c.cover;
+    if (out && this.pose.open) return null;
+    if (out) c.of.getWorldPosition(at); else at.set(f.x + on.holder.position.x, f.y, 0);
+    const px = this.#size.h / 2 / TAN / (this.#camera.position.z - at.z);
+    return { x: this.#size.w / 2 + (at.x - this.#camera.position.x) * px, y: this.#size.h / 2 - (at.y - this.#camera.position.y) * px, w: (out ? c.w * 2 : f.w) * px, h: (out ? c.h * 2 : f.h) * px, round: out && c.round };
   }
   /** Numbers for tests: what the graphics card holds. */
   held = () => ({ ...this.#gl.info.memory, programs: this.#gl.info.programs?.length ?? 0, calls: this.#gl.info.render.calls, triangles: this.#gl.info.render.triangles, scale: this.#scale, running: this.#frame !== 0 });

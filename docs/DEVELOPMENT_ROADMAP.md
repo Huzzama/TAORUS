@@ -8,12 +8,25 @@ Status, 2026-12-31, version 0.16.0.0: stages 1 to 3 are built, with five service
 |---|---|---|
 | **1. Preparation** | Audit, [architecture](PROFILE_ARCHITECTURE.md), [component map](PROFILE_COMPONENT_MAP.md), [migration plan](PROFILE_MIGRATION_PLAN.md) | Done, 2026-12-31 |
 | **2. Foundation** | Steps 1 to 7 of the migration plan. The Defaults look as before | Done in 0.16.0.0, 2026-12-31 |
-| **3. Editorial, brief** | References, type, grid, colours, motion, landscape and portrait | Next. Needs your references |
-| **4. Editorial, build** | The first profile that is not a Default | Needs milestones 2 and 3 |
+| **3. Editorial, brief** | References, type, grid, colours, motion, landscape and portrait. [Brief](profiles/EDITORIAL_DESIGN_BRIEF.md), [references](profiles/EDITORIAL_REFERENCE_ANALYSIS.md), [screens](profiles/EDITORIAL_SCREEN_SPECIFICATION.md), [motion](profiles/EDITORIAL_MOTION_SPECIFICATION.md), [plan](profiles/EDITORIAL_IMPLEMENTATION_PLAN.md) | Direction approved 2026-12-31, with colour from each record |
+| **4. Editorial, build** | The first profile that is not a Default | Prototype of the album page in 0.17.0.0, [explained here](CHANGES_0.17.0.0.md). The rest waits for its review |
 
 **Gate for milestone 2:** a new, empty profile needs one folder and one line. Twenty changes of profile on Windows with real music and no interruption. All five Defaults unchanged. **Passed on 2026-12-31**, with YouTube Music, signed out. Changing profiles with the other services was only tested with sample data.
 
-Y2K Chrome, Liquid Glass and Experimental come after Editorial, one at a time.
+**GitHub:** 0.16 was the first public version. 0.22 is the next one, uploaded as a test version.
+
+### Y2K Chrome
+
+| Milestone | What | State |
+|---|---|---|
+| **1. Research and plan** | [Brief](profiles/Y2K_CHROME_DESIGN_BRIEF.md), [references](profiles/Y2K_CHROME_REFERENCE_ANALYSIS.md), [materials](profiles/Y2K_CHROME_MATERIAL_SYSTEM.md), [hearts](profiles/Y2K_CHROME_HEART_SYSTEM.md), [motion](profiles/Y2K_CHROME_MOTION_SPECIFICATION.md), [physical media](profiles/Y2K_CHROME_PHYSICAL_MEDIA_DESIGN.md), [plan](profiles/Y2K_CHROME_IMPLEMENTATION_PLAN.md) | Written 2027-01-01. Revised after the second set of references |
+| **2. Direction** | Review of the documents and [sketches](profiles/y2k-studies/README.md) | Approved on 2026-12-31, with the [second version](profiles/y2k-studies/README.md) of the sketches |
+| **3. Prototype** | Background, chrome, one heart, glass, one liquid transition, measured on a real computer | Built in 0.19.0.0, [explained here](CHANGES_0.19.0.0.md). Measuring comes next. Holographic glass is not in it yet |
+| **4. Build and check** | Pages, player, packaging, full screen, Linux | Not started |
+
+Editorial stays open beside it: its album page, readable titles and movement are built, the rest of its pages wait for review.
+
+Liquid Glass and Experimental come later, one at a time.
 
 ## Stage 0: Decide and de-risk
 

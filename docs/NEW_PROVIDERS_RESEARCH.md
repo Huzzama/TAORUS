@@ -1,6 +1,6 @@
 # Spotify, Apple Music and Deezer: research
 
-Checked 2026-12-29, for sections 5 to 8 of Ryu's brief. This is a technical reading, not legal advice. Nothing here has been built.
+Checked 2026-12-29, for sections 5 to 8 of the owner's brief. This is a technical reading, not legal advice. Nothing here has been built.
 
 How sure we are:
 
@@ -15,7 +15,7 @@ How sure we are:
 |---|---|---|---|
 | Recommended method | Official web player, hidden | Same | Same |
 | Why not the official API | Playback is Premium only, and so is owning a developer app | Needs a $99 a year membership and a signing key we cannot ship | Closed to new apps, and its future is unclear |
-| Works with Ryu's account | Free: yes, with adverts | Paid: expected | Paid: expected |
+| Works with the owner's account | Free: yes, with adverts | Paid: expected | Paid: expected |
 | Copy protection in the player's code | Widevine, PlayReady, FairPlay | Widevine, PlayReady, FairPlay | None of these found |
 | Windows (WebView2) | Reported working, signed in, 20 minutes | Not proven, conflicting reports | Expected |
 | Linux (WebKitGTK) | Needs the Electron helper | Needs the Electron helper | May work without it |
@@ -26,13 +26,13 @@ How sure we are:
 
 **Suggested order:** Spotify first, as planned. Run the short Apple and Deezer playback tests at the same time, because they decide whether those two interfaces are worth drawing.
 
-## Choices that are Ryu's
+## Choices that are the owner's
 
-1. **Where Apple's artist video, name logo and concerts come from.** See [Artist enrichment](#artist-enrichment). **Decided by Ryu on 2026-12-29: option A, Apple's public artist pages, with the limits listed there.**
+1. **Where Apple's artist video, name logo and concerts come from.** See [Artist enrichment](#artist-enrichment). **Decided by the owner on 2026-12-29: option A, Apple's public artist pages, with the limits listed there.**
 2. **Linux.** Spotify and Apple Music need the hidden Electron helper already foreseen for TIDAL. It could now serve three services instead of one. It can wait until the Windows versions work.
-3. **Accounts.** All three services can suspend an account for breaking their terms. We recommend testing with an account Ryu can afford to lose, especially for Apple, where the same Apple Account may hold purchases and iCloud data.
+3. **Accounts.** All three services can suspend an account for breaking their terms. We recommend testing with an account the owner can afford to lose, especially for Apple, where the same Apple Account may hold purchases and iCloud data.
 
-Using the hidden web player for all three follows the decision Ryu approved on 2026-12-27 for TIDAL and YouTube Music, so it is not listed as a new choice.
+Using the hidden web player for all three follows the decision the owner approved on 2026-12-27 for TIDAL and YouTube Music, so it is not listed as a new choice.
 
 ---
 
@@ -42,10 +42,10 @@ Using the hidden web player for all three follows the decision Ryu approved on 2
 
 | Route | Finding |
 |---|---|
-| Web API | Official: the Personal tier is for hobby use and up to 5 users ([8 December 2026](https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers)). Reported: the app's owner needs Premium, so **Ryu's Free account could not own the app** ([summary](https://imisofts.com/blog/spotify-api/)) |
+| Web API | Official: the Personal tier is for hobby use and up to 5 users ([8 December 2026](https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers)). Reported: the app's owner needs Premium, so **the owner's Free account could not own the app** ([summary](https://imisofts.com/blog/spotify-api/)) |
 | Business tier | Official: for registered businesses, after identity checks. The old rule of 250,000 monthly users is gone |
 | Web Playback SDK | Official: [Premium required](https://developer.spotify.com/documentation/web-playback-sdk) |
-| Soloist, the official player without an interface | Official: [Premium needed to set it up](https://developer.spotify.com/blog/2026-08-13-introducing-spotify-soloist). It offers lossless and a local control API. Worth a second look if Ryu gets Premium |
+| Soloist, the official player without an interface | Official: [Premium needed to set it up](https://developer.spotify.com/blog/2026-08-13-introducing-spotify-soloist). It offers lossless and a local control API. Worth a second look if the owner gets Premium |
 
 The [Developer Policy](https://developer.spotify.com/policy) that takes effect on 7 January 2027 also forbids replacing Spotify's core experience, combining it with another service's content, and syncing sound with visual media. It governs apps that use the developer platform.
 
@@ -130,7 +130,7 @@ Seen on `music.apple.com/us/artist/…`, signed out, without any key. The page c
 
 | Field | What it is |
 |---|---|
-| `artistLogo` | **The artist's name in their own lettering**, as a transparent picture (2863 pixels wide for Post Malone). This is the "typography" Ryu likes. It is an image, so no font is needed |
+| `artistLogo` | **The artist's name in their own lettering**, as a transparent picture (2863 pixels wide for Post Malone). This is the "typography" the owner likes. It is an image, so no font is needed |
 | `wideVideoArtwork`, `videoArtwork` | Moving backgrounds, 16:9 and square, up to 1920 by 1080 in the list we read. Not encrypted, and other pages may load them |
 | `wideArtwork`, `artwork`, `colorBackdropArtwork` | Photographs, each with matching text and background colours |
 | `titleBadge` | "Upcoming Concerts", when there are any |
@@ -232,8 +232,8 @@ MusicBrainz asks for about one request a second and a named client. It answered 
 
 | Option | Gives | Cost |
 |---|---|---|
-| **A. Apple's public artist page, when an artist is opened** (chosen by Ryu) | Video, name logo, photographs, concerts | Against Apple's terms on scraping. Can break with any site change |
-| B. The same, only while Apple Music is the active service | The same, only in Apple Music Default | Same terms. Loses what Ryu asked for in Spotify and Deezer |
+| **A. Apple's public artist page, when an artist is opened** (chosen by the owner) | Video, name logo, photographs, concerts | Against Apple's terms on scraping. Can break with any site change |
+| B. The same, only while Apple Music is the active service | The same, only in Apple Music Default | Same terms. Loses what the owner asked for in Spotify and Deezer |
 | C. Open sources only | Wikimedia photographs, already built | No video, no logo. No concerts without a separate key |
 
 Limits that go with A:
@@ -270,7 +270,7 @@ Profile asks for enrichment ─► Rust `enrichment` module
 | Source | Finding |
 |---|---|
 | **Apple Music's public pages** | Seen: date, time zone, venue, address and a ticket link. The data is [Bandsintown's](https://www.prnewswire.com/news-releases/bandsintown-powers-concert-listings-on-apple-music-with-the-release-of-ios-26-4--302727486.html). Comes with option A |
-| **Bandsintown API** | Official: [only for artists and people working for them](https://corp.bandsintown.com/data-applications-terms), unless approved. Ryu could ask. Its ticket link must stay the main one |
+| **Bandsintown API** | Official: [only for artists and people working for them](https://corp.bandsintown.com/data-applications-terms), unless approved. The owner could ask. Its ticket link must stay the main one |
 | **Ticketmaster Discovery API** | Official: [5,000 requests a day and 5 a second](https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/), with cancelled and postponed marked. Free key. Only events it lists. A key shipped in an open-source app is public and shared by everyone |
 | Songkick | Reported: [paid partners only](https://maviapi.com/blog/event-and-concert-data-apis), no hobby projects |
 
@@ -282,13 +282,13 @@ Rules for the interface:
 - Show the time in the venue's time zone. Example seen: `2027-01-01T05:00:00Z` with `America/Denver` is 31 December, 10 PM.
 - Hide a date once it has passed, even when it is still stored. Refresh once a day.
 - Link to the event page we were given. Never build a ticket address ourselves.
-- Apple's own page offers "Add to Calendar". Leave it out, as Ryu asked.
+- Apple's own page offers "Add to Calendar". Leave it out, as the owner asked.
 
 ---
 
-## Tests to run first, on Ryu's PC
+## Tests to run first, on the owner's PC
 
-Extend `spikes/hidden-player`. Each takes a few minutes, and Ryu signs in on the official page.
+Extend `spikes/hidden-player`. Each takes a few minutes, and the owner signs in on the official page.
 
 | # | Test | Decides |
 |---|---|---|

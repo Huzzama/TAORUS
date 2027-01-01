@@ -122,6 +122,7 @@ impl Hub {
         if let Some(old) = pause {
             self.post(app, old, 0, &Request::Pause);
         }
+        self.prune(app);
         self.open(app, id)?;
         self.persist(app);
         self.announce(app);
@@ -286,6 +287,22 @@ impl Hub {
         }
     }
 
+    /// Somebody waits for its answer, or looks at it.
+    fn busy(&self, app: &AppHandle, id: ProviderId) -> bool {
+        lock(&self.waiting).values().any(|(who, _)| *who == id) || players::window(app, id).is_none_or(|w| w.is_visible().unwrap_or(true))
+    }
+
+    /// Closes pages that nobody needs any more.
+    fn prune(&self, app: &AppHandle) {
+        let forgotten = lock(&self.session).forgotten(self.now());
+        for id in forgotten {
+            if !self.busy(app, id) && lock(&self.session).close(id) {
+                stage::close(app, id);
+                self.announce(app);
+            }
+        }
+    }
+
     /// Services that are not in use go to sleep, where the system can do that.
     fn settle(&self, app: &AppHandle) {
         let (active, silent) = { let s = lock(&self.session); (s.active(), s.silent()) };
@@ -298,17 +315,10 @@ impl Hub {
                 stage::ease(app, active, true);
             }
         }
-        let busy = |id| lock(&self.waiting).values().any(|(who, _)| *who == id) || players::window(app, id).is_none_or(|w| w.is_visible().unwrap_or(true));
-        let forgotten = lock(&self.session).forgotten(self.now());
-        for id in forgotten {
-            if !busy(id) && lock(&self.session).close(id) {
-                stage::close(app, id);
-                self.announce(app);
-            }
-        }
+        self.prune(app);
         let idle = lock(&self.session).idle(self.now());
         for id in idle {
-            if busy(id) {
+            if self.busy(app, id) {
                 continue;
             }
             // Asked again only after a while, whether it works or not.

@@ -15,11 +15,13 @@ const IDLE_MS: u64 = 10_000;
 /// How long to leave a page alone that could not be put to sleep.
 const AGAIN_MS: u64 = 20_000;
 /// How many pages stay open besides the one in use. Beyond that the one left longest ago is closed.
-/// Where a page cannot sleep it goes on using the processor, so only one is kept there.
-const KEPT: usize = if cfg!(windows) { 2 } else { 1 };
-/// How long a page stays open after another service was chosen. Only closing it gives its memory back for good.
-const CLOSE_MS: u64 = 5 * 60_000;
-/// The same for a page that still holds a paused song, whose place in the queue would be lost.
+const KEPT: usize = 1;
+/// How long a page stays open that is not worth keeping, for whoever turns back at once.
+/// Where pages cannot sleep it is closed before the next one opens, so that never more than needed are in memory.
+const TURN_MS: u64 = if cfg!(windows) { IDLE_MS } else { 0 };
+/// The same for a page that holds no song. Only closing it gives its memory back for good.
+const CLOSE_MS: u64 = TURN_MS;
+/// How long a page stays open that still holds a paused song, whose place in the queue would be lost.
 const CLOSE_PAUSED_MS: u64 = 30 * 60_000;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -169,10 +171,10 @@ impl Session {
 
     /// Services whose page need not stay open: left long ago, or more of them than are worth keeping.
     pub fn forgotten(&self, now: u64) -> Vec<ProviderId> {
-        self.over(now, KEPT)
+        self.over(now, KEPT, TURN_MS, CLOSE_MS)
     }
 
-    fn over(&self, now: u64, kept: usize) -> Vec<ProviderId> {
+    fn over(&self, now: u64, kept: usize, turn: u64, empty: u64) -> Vec<ProviderId> {
         // One that is loading either answers soon or counts as unreachable.
         let resting = |s: &Slot| {
             matches!(s.connection, Connection::Ready | Connection::Asleep | Connection::Unreachable)
@@ -185,11 +187,11 @@ impl Session {
             .filter(|(n, id)| {
                 let s = &self.slots[id];
                 let limit = match () {
-                    _ if *n >= kept => IDLE_MS,
+                    _ if *n >= kept => turn,
                     _ if s.playback.item.is_some() => CLOSE_PAUSED_MS,
-                    _ => CLOSE_MS,
+                    _ => empty,
                 };
-                now.saturating_sub(s.away) > limit
+                now.saturating_sub(s.away) >= limit
             })
             .map(|(_, id)| id)
             .collect()
@@ -513,19 +515,20 @@ mod tests {
     #[test]
     fn a_service_nobody_returns_to_is_closed() {
         const TIDAL: ProviderId = ProviderId::Tidal;
+        let old = |s: &Session, now| s.over(now, 2, 10_000, 300_000);
         let mut s = ready();
         s.activate(TIDAL, 1_000);
-        assert!(s.forgotten(200_000).is_empty());
+        assert!(old(&s, 200_000).is_empty());
         // Trying to put it to sleep does not start the wait again.
         s.idled(YT, 290_000);
-        assert_eq!(s.forgotten(310_000), [YT]);
+        assert_eq!(old(&s, 310_000), [YT]);
         s.asleep(YT);
-        assert_eq!(s.forgotten(310_000), [YT]);
+        assert_eq!(old(&s, 310_000), [YT]);
         assert!(!s.close(TIDAL) && s.close(YT));
         // Its last words do not bring it back.
         assert_eq!(s.apply(YT, BridgeMessage::Hello, 310_001), (Change::None, false));
         assert_eq!(s.connection(YT), Connection::Closed);
-        assert!(s.forgotten(9_000_000).is_empty());
+        assert!(old(&s, 9_000_000).is_empty());
     }
 
     #[test]
@@ -551,15 +554,22 @@ mod tests {
             t += 5_000;
         }
         // Left at 1, 6, 11 and 16 s. Nothing closes at once, for whoever turns back.
-        assert!(s.over(9_000, 2).is_empty());
-        assert_eq!(s.over(17_000, 2), [Tidal, YT]);
-        assert_eq!(s.over(27_000, 1), [Spotify, Tidal, YT]);
+        assert!(s.over(9_000, 2, 10_000, 300_000).is_empty());
+        assert_eq!(s.over(17_000, 2, 10_000, 300_000), [Tidal, YT]);
+        assert_eq!(s.over(27_000, 1, 10_000, 300_000), [Spotify, Tidal, YT]);
         // A song that still plays is never cut off, and does not take a place.
         let playback = Playback { status: PlayStatus::Playing, ..Playback::default() };
         s.apply(Tidal, BridgeMessage::Playback { playback }, 17_000);
-        assert_eq!(s.over(17_000, 2), [YT]);
+        assert_eq!(s.over(17_000, 2, 10_000, 300_000), [YT]);
         s.activate(YT, 18_000);
-        assert!(s.over(18_000, 2).is_empty());
+        assert!(s.over(18_000, 2, 10_000, 300_000).is_empty());
+    }
+
+    #[test]
+    fn without_sleep_an_empty_page_closes_before_the_next_opens() {
+        let mut s = ready();
+        s.activate(ProviderId::Tidal, 1_000);
+        assert_eq!(s.over(1_000, 1, 0, 0), [YT]);
     }
 
     #[test]

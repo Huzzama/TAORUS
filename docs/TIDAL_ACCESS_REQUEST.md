@@ -2,7 +2,7 @@
 
 **On hold since 2026-12-27. Do not send as written:** it describes an app built on the official API, and the plan is now an unofficial client.
 
-Not sent. For Ryu to edit and send through TIDAL's [developer forum](https://github.com/orgs/tidal-music/discussions) or developer support.
+Not sent. For the owner to edit and send through TIDAL's [developer forum](https://github.com/orgs/tidal-music/discussions) or developer support.
 
 ---
 

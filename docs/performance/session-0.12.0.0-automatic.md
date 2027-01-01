@@ -1,6 +1,6 @@
 # Automatic session, 0.12.0.0
 
-2026-12-30 on Ryu's Windows laptop, screen locked, **empty web profile, signed out**. A script pressed the buttons of TAORUS's interface. This is not the real-world session, which needs a person. The raw files are on that computer in `The kitchen\measure-scratch\session-0.12.0.0`.
+2026-12-30 on the owner's Windows laptop, screen locked, **empty web profile, signed out**. A script pressed the buttons of TAORUS's interface. This is not the real-world session, which needs a person. The raw files are on that computer in `The kitchen\measure-scratch\session-0.12.0.0`.
 
 Steps: Deezer, play a sample, open the player with the record, close, then Spotify, Apple Music, YouTube Music and TIDAL for 12 seconds each, 96 seconds without a touch, Deezer and Apple Music again with a sample each.
 

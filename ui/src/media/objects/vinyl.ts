@@ -193,6 +193,7 @@ export class Vinyl implements Prop {
   }
 
   frame(p: Pose): Frame { return p.extra ? this.#frame(p) : around(this.#frame(p), this.#disc.position.x, R); }
+  core = () => ({ of: this.#disc, w: R, h: R, round: true, out: this.#out.value, cover: { x: 0, y: 0, w: 1, h: 1 } });
   reach = () => [this.#disc.position.x - R, this.#disc.position.x + R] as [number, number];
   #frame(p: Pose): Frame {
     if (p.extra && p.paper !== 'poster') return { x: 0, y: 0, ...opened(PAGE, p) };

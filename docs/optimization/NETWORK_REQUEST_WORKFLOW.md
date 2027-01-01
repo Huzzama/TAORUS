@@ -111,9 +111,9 @@ Off until you agree. `ui/src/media/photos.ts` and `shelf.svelte.ts`.
 | The same album again? | Within that time the same pictures. Later a new search, and other pictures unless designs are kept |
 | Independent artists? | No Wikidata entry or no category: no photographs, and the poster says so |
 
-**Why did a good poster look broken later?** It was not the photographs. The first sheet, TAORUS's own poster, has four layouts, and one of them **cuts the cover into nine strips on purpose**. The layout is drawn by lot, and anew once the album has left memory. Confirmed with Ryu's screenshot. See [KNOWN_ISSUES](KNOWN_ISSUES_AND_ROOT_CAUSES.md), number 2.
+**Why did a good poster look broken later?** It was not the photographs. The first sheet, TAORUS's own poster, has four layouts, and one of them **cuts the cover into nine strips on purpose**. The layout is drawn by lot, and anew once the album has left memory. Confirmed with the owner's screenshot. See [KNOWN_ISSUES](KNOWN_ISSUES_AND_ROOT_CAUSES.md), number 2.
 
-**Decided by Ryu:** the poster uses the album's artwork, and no picture of the artist is mixed in. That makes it the same for famous and unknown artists, needs no request, and cannot fail on a missing category.
+**Decided by the owner:** the poster uses the album's artwork, and no picture of the artist is mixed in. That makes it the same for famous and unknown artists, needs no request, and cannot fail on a missing category.
 
 ## Proposed changes
 

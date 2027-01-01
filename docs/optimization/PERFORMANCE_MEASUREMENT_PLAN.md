@@ -56,7 +56,7 @@ Baseline from 0.12.5.0 and before:
 | B, peak | 1,921 MB asked for, 1,651 in memory |
 | B, after about six minutes | 617 MB asked for, 373 in memory |
 | A, empty profile, 3 min | 496 MB asked for |
-| A, Ryu's profile, 5 min | 827 MB asked for |
+| A, the owner's profile, 5 min | 827 MB asked for |
 | Large player, graphics process | 554 to 572 MB, 3.2% load |
 | Apple Music home, covers unpacked | 56 MB |
 

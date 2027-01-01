@@ -131,7 +131,7 @@ Dark panels (#121212) on black, 8 px apart: library, page, and what plays. Figtr
 
 ### Deezer Default, 0.7.0.0
 
-Built from Ryu's 40 screenshots of 2026-12-29. The rules are in [VISUAL_REFERENCES.md](VISUAL_REFERENCES.md).
+Built from the owner's 40 screenshots of 2026-12-29. The rules are in [VISUAL_REFERENCES.md](VISUAL_REFERENCES.md).
 
 | Part | Form |
 |---|---|
@@ -147,7 +147,7 @@ Built from Ryu's 40 screenshots of 2026-12-29. The rules are in [VISUAL_REFERENC
 
 Left out because Deezer's page did not give TAORUS the data, or the function does not exist yet: popularity, the date a song was added, sorting, pinned items, the microphone on songs with lyrics, tick boxes for several songs, translations, normalising volume, podcasts.
 
-### Search, from Ryu's screenshots of 2026-12-28
+### Search, from the owner's screenshots of 2026-12-28
 
 | | TIDAL Default | YouTube Music Default |
 |---|---|---|

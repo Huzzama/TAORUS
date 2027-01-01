@@ -26,7 +26,7 @@ Status: foundation built, 2026-12-29. What works is in [IMPLEMENTATION_STATUS.md
 - A capability has a fourth state, *untested*, so the interface never promises something nobody has seen work.
 - A service's page stays loaded once opened, paused, instead of only the active one being loaded.
 
-**Direction, clarified by Ryu on 2026-12-27:** an unofficial client for TIDAL and YouTube Music, like SONE and YouTube Music Desktop. This replaces the earlier "official streaming APIs only" choice. The proposed method is to run each service's official web player in the background under our own interface. See [INTEGRATION_OPTIONS.md](INTEGRATION_OPTIONS.md).
+**Direction, clarified by the owner on 2026-12-27:** an unofficial client for TIDAL and YouTube Music, like SONE and YouTube Music Desktop. This replaces the earlier "official streaming APIs only" choice. The proposed method is to run each service's official web player in the background under our own interface. See [INTEGRATION_OPTIONS.md](INTEGRATION_OPTIONS.md).
 
 ## Shape
 

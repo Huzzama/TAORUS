@@ -2,7 +2,7 @@
 
 State of 2026-12-30, version 0.12.5.0. The full numbers and how they were measured are in [README.md](README.md).
 
-All Windows numbers come from Ryu's laptop with the **screen locked**. Except for "own profile" they were taken **signed out, with an empty profile**. "Asked for" is what the processes hold, in memory or moved to disk. "In memory" is what takes up space right now.
+All Windows numbers come from the owner's laptop with the **screen locked**. Except for "own profile" they were taken **signed out, with an empty profile**. "Asked for" is what the processes hold, in memory or moved to disk. "In memory" is what takes up space right now.
 
 ## Before and after
 
@@ -10,7 +10,7 @@ All Windows numbers come from Ryu's laptop with the **screen locked**. Except fo
 |---|---:|---:|
 | Processor while idle, % of one core | 24.5 (0.11.0.0) | 0.4 (0.12.0.0) |
 | Graphics chip while idle | 18.4% (0.11.0.0) | 0% (0.12.0.0) |
-| Five services opened, highest, in memory | about 1,500 MB seen by Ryu, 1,681 MB measured | 1,651 MB (0.12.2.0) |
+| Five services opened, highest, in memory | about 1,500 MB seen by the owner, 1,681 MB measured | 1,651 MB (0.12.2.0) |
 | The same after about six minutes, asked for | 1,337 MB (asleep only) | 617 MB (0.12.2.0) |
 | The same, in memory | 485 MB (asleep only) | 373 MB (0.12.2.0) |
 | Apple Music idle, empty profile, asked for | | 496 MB (0.12.3.0) |

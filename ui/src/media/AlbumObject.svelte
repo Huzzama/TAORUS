@@ -9,12 +9,14 @@
   import { scene } from '../lib/watch.svelte';
   import { keys } from './hands';
   import { shelf } from './shelf.svelte';
-  import type { Theater } from './theater';
+  import type { Bounds, Theater } from './theater';
   // The album as an object, without a single button: `shelf` turns, opens and pages it, from wherever a
   // profile puts its own controls. The flat cover is always there first, and stays when this computer or
   // the picture's host cannot do more.
   // `on`: an object is shown. `failed`: there will be none, until `retry()`. `large`: it fills the screen.
-  let { look, print, large = false, on = $bindable(false), failed = $bindable(false) }: { look: Look; print: Print; large?: boolean; on?: boolean; failed?: boolean } = $props();
+  // `bounds`: asks where the record is at this moment, in pixels of the window.
+  let { look, print, large = false, on = $bindable(false), failed = $bindable(false), bounds = $bindable() }: { look: Look; print: Print; large?: boolean; on?: boolean; failed?: boolean; bounds?: () => Bounds | null } = $props();
+  bounds = () => { const b = on ? theater?.bounds() : null, r = b && canvas?.getBoundingClientRect(); return b && r ? { ...b, x: r.left + b.x, y: r.top + b.y } : null; };
   let box = $state<HTMLElement>(), canvas = $state<HTMLCanvasElement>();
   let theater = $state.raw<Theater | null>(null), life = $state(0), again: () => void = () => {};
   export function retry() { again(); }
@@ -96,7 +98,7 @@
   $effect(() => { if (!theater) return; theater.pose = shelf.pose; theater.wake(); });
 
   // The buttons change with the booklet, and the arrow keys must still have somewhere to go.
-  $effect(() => { void pose.extra; if (on) void tick().then(() => { if (document.activeElement === document.body && !large) box?.focus({ preventScroll: true }); }); });
+  $effect(() => { void pose.extra; if (on) void tick().then(() => { if (document.activeElement === document.body && !large) box?.focus({ preventScroll: true, focusVisible: false } as FocusOptions); }); });
 
   // Turning by hand: the object follows the finger and settles on the nearer side.
   let grip: { x: number; what: 'turned' | 'flipped' | 'page'; by: number; moved: boolean } | null = null, dragged = false;

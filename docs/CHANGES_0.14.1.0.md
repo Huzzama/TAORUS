@@ -1,6 +1,6 @@
 # What changed in 0.14.1.0, and why
 
-Ryu used 0.14.0.0 and found that the photobook and the booklet stayed empty. We followed every question that TAORUS asked for three real albums. There were several separate causes.
+The owner used 0.14.0.0 and found that the photobook and the booklet stayed empty. We followed every question that TAORUS asked for three real albums. There were several separate causes.
 
 ## 1. Every scaled photograph was refused
 

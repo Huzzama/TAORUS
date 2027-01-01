@@ -1,11 +1,11 @@
 # Visual references for the new interfaces
 
-All three sets are here. Ryu named the last batch of each set on 2026-12-29, so the collection counts as complete and the design may start: Deezer, then Apple Music, then Spotify. Images may show personal details. Those stay out of this file, the code and the test data.
+All three sets are here. The owner named the last batch of each set on 2026-12-29, so the collection counts as complete and the design may start: Deezer, then Apple Music, then Spotify. Images may show personal details. Those stay out of this file, the code and the test data.
 
 | | Deezer | Apple Music | Spotify |
 |---|---|---|---|
 | Images received | 40 (three blocks, 2026-12-29) | 32 (two blocks, 2026-12-29) | 32 (three blocks, 2026-12-29) |
-| Ryu says it is complete | Yes, 2026-12-29 | Yes, 2026-12-29 | Yes, 2026-12-29 |
+| The owner says it is complete | Yes, 2026-12-29 | Yes, 2026-12-29 | Yes, 2026-12-29 |
 
 Mark each area with the number of images that show it.
 

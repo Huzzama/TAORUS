@@ -7,6 +7,8 @@ mod stage;
 mod photos;
 mod research;
 mod storage;
+#[cfg(target_os = "linux")]
+mod thrift;
 mod web;
 
 use hub::{hub, Hub};
@@ -181,6 +183,14 @@ fn bridge_message(window: WebviewWindow, message: BridgeMessage) {
 }
 
 fn main() {
+    #[cfg(target_os = "linux")]
+    thrift::begin();
+    // Scripts keep less in reserve, which halves what our own page holds. Said here and not at each window, because all
+    // windows must be given the very same. Whoever set it keeps their choice.
+    #[cfg(windows)]
+    if std::env::var_os("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS").is_none() {
+        std::env::set_var("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", "--js-flags=--optimize-for-size");
+    }
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             get_state, request, select_provider, reload_player, show_player, change_settings, save_report, place_video, fullscreen, cover, facts, forget_facts, research, research_ready, research_key, photos, photograph, open_page, measure_start, measure_note, measure_stop, measure_save, bridge_message

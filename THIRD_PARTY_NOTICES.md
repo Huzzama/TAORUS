@@ -7,9 +7,9 @@
 | [YTM Listen](https://github.com/evoziosk/ytm) | MIT | Showed that a hidden player works in Tauri 2. The `yt-navigate` event used to start a song, and reading the playing format from the player's own statistics |
 | [ytmusicapi](https://github.com/sigma67/ytmusicapi) | MIT | Names of YouTube Music's library and playlist endpoints. No code copied |
 | [Tauri](https://tauri.app), [Svelte](https://svelte.dev), [ts-rs](https://github.com/Aleph-Alpha/ts-rs) | MIT or Apache-2.0 | Libraries |
-| [three.js](https://threejs.org) | MIT | Library for the records, CDs and cassettes |
+| [three.js](https://threejs.org) | MIT | Library for the records, CDs and cassettes, and for the liquid metal |
 | [OKLab](https://bottosson.github.io/posts/oklab/) by Björn Ottosson | Public domain | The colour formulas in `palette.ts` |
-| [Figtree](https://github.com/erikdkennedy/figtree), [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), [Inter](https://github.com/rsms/inter), [Archivo](https://github.com/Omnibus-Type/Archivo) | SIL OFL 1.1 | Typefaces, through Fontsource |
+| [Figtree](https://github.com/erikdkennedy/figtree), [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), [Inter](https://github.com/rsms/inter), [Archivo](https://github.com/Omnibus-Type/Archivo), [Bodoni Moda](https://github.com/indestructible-type/Bodoni), [Source Serif 4](https://github.com/adobe-fonts/source-serif), [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime), [Michroma](https://github.com/googlefonts/Michroma-font), [Saira](https://github.com/Omnibus-Type/Saira), [Martian Mono](https://github.com/evilmartians/mono), [UnifrakturCook](https://fonts.google.com/specimen/UnifrakturCook), [Stalinist One](https://fonts.google.com/specimen/Stalinist+One), [Silkscreen](https://fonts.google.com/specimen/Silkscreen) | SIL OFL 1.1 | Typefaces, through Fontsource |
 
 Lyrics can come from [LRCLIB](https://lrclib.net), a free service that listeners fill. This is on unless the listener switches it off. No lyrics are shipped with TAORUS.
 

@@ -58,7 +58,7 @@
   let cleared = $state(false);
 </script>
 
-<dialog bind:this={dialog} class={layout} onclose={() => (app.menu = false)} onclick={(e) => { if (e.target === dialog) app.menu = false; }} aria-label="Settings">
+<dialog bind:this={dialog} class={[layout, { soft: profile.soft, still: app.settings.reduceMotion }]} onclose={() => (app.menu = false)} onclick={(e) => { if (e.target === dialog) app.menu = false; }} aria-label="Settings">
   <header><h2>Settings</h2><button class="x" aria-label="Close settings" onclick={() => (app.menu = false)}><Icon name="close" size={20} /></button></header>
   <div class="nav" role="tablist" aria-label="Sections" aria-orientation={layout === 'rail' ? 'vertical' : 'horizontal'}>
     {#each sections as s}<button role="tab" aria-selected={section === s.id} onclick={() => (section = s.id)}>{s.label}</button>{/each}
@@ -171,6 +171,14 @@
   dialog { padding: 0; border: 0; color: var(--ink, var(--t-ink, #f3f1ec)); font: 500 15px/1.4 var(--set-font), sans-serif; overflow: hidden; }
   dialog::backdrop { background: #000000a6; }
   dialog[open] { display: grid; }
+  /* For a profile that asks for it: it arrives from the right, and its sections follow each other. */
+  .soft { --far: 44px; opacity: 0; translate: var(--far) 0; transition: opacity 180ms, translate 240ms cubic-bezier(0.4, 0, 1, 1), display 240ms allow-discrete, overlay 240ms allow-discrete; }
+  .soft:not([open]) { pointer-events: none; }
+  .soft[open] { opacity: 1; translate: 0 0; transition: opacity 240ms, translate 480ms cubic-bezier(0.16, 1, 0.3, 1), display 480ms allow-discrete, overlay 480ms allow-discrete; }
+  .soft::backdrop { opacity: 0; transition: opacity 240ms, display 240ms allow-discrete, overlay 240ms allow-discrete; } .soft[open]::backdrop { opacity: 1; }
+  @starting-style { .soft[open] { opacity: 0; translate: var(--far) 0; } .soft[open]::backdrop { opacity: 0; } }
+  .soft .body > :global(*) { animation: follow 320ms cubic-bezier(0.16, 1, 0.3, 1); } @keyframes follow { from { opacity: 0; transform: translateX(calc(var(--far) * 0.35)); } }
+  .still { --far: 0px; } @media (prefers-reduced-motion: reduce) { .soft { --far: 0px; } }
   .tabs { --set-font: 'Hanken Grotesk Variable'; --card: var(--t1, #111110); --line: color-mix(in srgb, var(--t-ink, #fff) 8%, transparent); --on: var(--t-fill, #f3f1ec); --knob: var(--t-on, #111); --pick: var(--t-accent, #f0a94a); width: min(860px, calc(100vw - 32px)); height: min(780px, calc(100vh - 48px)); border-radius: 14px; background: var(--t0, #000); box-shadow: 0 0 0 1px #ffffff1f; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
   .rail { --set-font: 'Figtree Variable'; --card: transparent; --line: color-mix(in srgb, var(--t-ink, #fff) 12%, transparent); --on: var(--t-fill, #7d3a2c); --knob: var(--t-on, #ff7a55); --pick: var(--t-accent, #ff7a55); width: min(920px, calc(100vw - 32px)); height: min(640px, calc(100vh - 48px)); border-radius: 4px; background: var(--t2, #212020); grid-template: auto minmax(0, 1fr) / 220px minmax(0, 1fr); }
   .panel { --set-font: 'Inter Variable'; --card: var(--t1, #f4f2f7); --line: var(--t5, #d3d0d7); --on: var(--t-fill, #963ff6); --knob: var(--t-on, #fff); --off: var(--t6, #c4bfcc); --knob-off: var(--t0, #fff); --pick: var(--t-accent, #8a2be8); --ink: var(--t-ink, #121015); --soft: var(--t-soft, #65606d); --control: var(--t4, #e4e0e9); --control-hover: var(--t5, #d7d2de); --chosen: var(--t-fill, #8a2be8); --on-chosen: var(--t-on, #fff); color-scheme: light; width: min(900px, calc(100vw - 32px)); height: min(760px, calc(100vh - 48px)); border-radius: 20px; background: var(--t0, #fff); grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }

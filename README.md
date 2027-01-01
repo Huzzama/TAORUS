@@ -4,7 +4,7 @@ An open-source desktop client for YouTube Music, TIDAL, Deezer, Spotify and Appl
 
 **TAORUS is unofficial.** YouTube, Google, TIDAL, Deezer, Spotify and Apple do not make, approve or support it. Using it may go against their terms, and they could limit or close an account. It does not block adverts, download music, or get around copy protection or robot checks.
 
-Version 0.16.0.0. Every interface has records, CDs and cassettes that open and turn, playback, music videos, an editable queue, library, search, playlists, lyrics and colour themes. All five services were used with real accounts on Windows, though not every detail. See [what works today](docs/IMPLEMENTATION_STATUS.md). How interfaces are built is in [the profile architecture](docs/PROFILE_ARCHITECTURE.md).
+Version 0.22.0.0. Every interface has records, CDs and cassettes that open and turn, playback, music videos, an editable queue, library, search, playlists, lyrics and colour themes. All five services were used with real accounts on Windows, though not every detail. See [what works today](docs/IMPLEMENTATION_STATUS.md). How interfaces are built is in [the profile architecture](docs/PROFILE_ARCHITECTURE.md).
 
 ## How it works
 

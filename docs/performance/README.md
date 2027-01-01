@@ -59,7 +59,7 @@ A smaller number may never come from leaving a process out, and a page that Wind
 
 - **Which of the two pages is which is inferred** from size, not read from the process.
 - An idle program that uses a fifth of a core and of the graphics chip is a fault. The video decoder was active in every sample. The likely cause is Apple's own page, which plays moving pictures in a window nobody sees. TAORUS's own interface used about 1.5% in a separate test in Chrome.
-- Ryu saw about **1,500 MB** in real use. That is with more services open, and it has not been taken apart yet. The session will show it.
+- The owner saw about **1,500 MB** in real use. That is with more services open, and it has not been taken apart yet. The session will show it.
 
 The same program 41 minutes later, screen locked: 418 MB, 24.5% of a core, 18.4% of the graphics chip. Memory fell because Windows moved unused parts to disk: what the processes had asked for stayed the same (672 and 681 MB).
 
@@ -89,7 +89,7 @@ A script pressed TAORUS's own buttons for 3:37 minutes while TAORUS measured its
 | All five services open, highest | **1,681 MB** |
 | 100 seconds later, four of them asleep | **578 MB** |
 
-- That is most likely Ryu's 1,500 MB: every service that was opened stayed awake. A sleeping one fell from 120 to 230 MB to between 0 and 4 MB **in memory**. The next measurement showed that this memory was moved, not freed.
+- That is most likely the owner's 1,500 MB: every service that was opened stayed awake. A sleeping one fell from 120 to 230 MB to between 0 and 4 MB **in memory**. The next measurement showed that this memory was moved, not freed.
 - Waking: Deezer played again 0.4 s after the click, Apple Music 0.2 s. Music started all three times it was asked for.
 - With one service in use and nothing playing: 2% of a core.
 - The record on screen: 38% of a core and 4% graphics on average while loading and turning, 2,808 triangles, 6 textures.
@@ -140,7 +140,7 @@ Parts were switched off one at a time to see what the player costs, about 295 MB
 - Frosted glass (`backdrop-filter`): nothing measurable.
 - **About 160 MB not explained.** What lyrics cost was not tested, because they need an account.
 
-**Open: the graphics process takes 456 MB in Ryu's own profile and 145 to 180 MB in an empty one,** at the same window size and with nothing opened. It is highest, 924 MB, seven seconds after the start. The cause is not known. Signed in, Apple's page shows other things, so that page is the first suspect.
+**Open: the graphics process takes 456 MB in the owner's own profile and 145 to 180 MB in an empty one,** at the same window size and with nothing opened. It is highest, 924 MB, seven seconds after the start. The cause is not known. Signed in, Apple's page shows other things, so that page is the first suspect.
 
 **Tried and not taken:** `--js-flags=--optimize-for-size` saved about 30 MB (6%) and can slow scripts down. A limit for graphics memory did not reach the graphics process.
 
@@ -152,12 +152,12 @@ The same laptop, screen locked.
 |---|---:|---:|
 | Empty profile, Apple Music, idle 60 s | 508 MB | 251 MB |
 | The same after 180 s | **496 MB** | **219 MB** |
-| Ryu's profile, idle 60 s | 801 MB | 666 MB |
+| The owner's profile, idle 60 s | 801 MB | 666 MB |
 | The same after 90 s | 797 MB | 457 MB |
 
-Ryu's own profile is no better in total than before (790 MB with 0.12.2.0). Its graphics process holds 427 MB, against 157 MB in the empty one.
+The owner's own profile is no better in total than before (790 MB with 0.12.2.0). Its graphics process holds 427 MB, against 157 MB in the empty one.
 
-## 0.12.4.0 on Windows, Ryu's profile
+## 0.12.4.0 on Windows, the owner's profile
 
 Nothing touched, screen locked, one run for each version.
 
@@ -197,7 +197,7 @@ Same method, comparable use, cold and warm start noted. A goal is reached only b
 | 1,000 MB | Several services opened, after they were closed for not being used | **Reached with 0.12.2.0: 617 MB asked for, 373 MB in memory**, signed out, locked |
 | 1,000, 700, 600, 500 MB | Average of a real session | Open. The automatic tour averaged 1,022 MB in memory with 0.12.0.0 and 956 MB with 0.12.1.0 |
 | 500 MB | Fresh start, idle, one service | In memory: **reached with 0.11.0.0, 493 MB**. Asked for: 681 MB |
-| 400, 300 MB | Fresh start, idle, one service | In memory: **219 MB** after three minutes with 0.12.3.0, empty profile, screen locked. Asked for: 496 MB, open. Ryu's profile: 457 and 797 MB, open |
+| 400, 300 MB | Fresh start, idle, one service | In memory: **219 MB** after three minutes with 0.12.3.0, empty profile, screen locked. Asked for: 496 MB, open. The owner's profile: 457 and 797 MB, open |
 | 200 MB | Lightest use: one service, music on, small window, no 3D | Uncertain. In the baseline the processes that are always there took about 50 MB, the graphics process 257 MB and one official page about 150 MB. No feature will be removed for it |
 
 ## 3D: what was found

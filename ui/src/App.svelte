@@ -84,7 +84,7 @@
       {#snippet failed()}{/snippet}
     </svelte:boundary>
   {/key}
-  {#if app.fullscreen}<Fullscreen media={profile.media} />{/if}
+  {#if app.fullscreen && !profile.full}<Fullscreen media={profile.media} soft={profile.soft} />{/if}
   <Settings {profile} />
   <Measuring />
   {#if app.notice}<p class={['notice', { low: app.video && app.nowPlaying }]} role="status">{app.notice}</p>{/if}

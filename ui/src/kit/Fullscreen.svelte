@@ -9,7 +9,13 @@
   import Slider from './Slider.svelte';
   import VideoStage from './VideoStage.svelte';
   import Wash from './Wash.svelte';
-  let { media }: { media: MediaStyle } = $props();
+  let { media, soft = false }: { media: MediaStyle; soft?: boolean } = $props();
+  /** For a profile that asks for it. A film lies above everything and cannot fade, so then it stands at once. */
+  const veil = (_: HTMLElement) => () => {
+    if (!soft || app.video) return { duration: 0 };
+    const still = app.settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return { duration: still ? 150 : app.fullscreen ? 460 : 300, css: (t: number, u: number) => `opacity: ${1 - u ** 2}; transform: scale(${still ? 1 : 1 + 0.035 * u ** 3})` };
+  };
   // The picture alone. The controls slide over its lower edge and leave again.
   const p = $derived(app.playback);
   let bar = $state(0), inside = $state(false);
@@ -17,7 +23,7 @@
   $effect(() => { app.wake(); });
 </script>
 
-<section class={['screen', { quiet: !shown }]} aria-label="Full screen" onmousemove={() => app.wake()} role="presentation">
+<section class={['screen', { quiet: !shown }]} aria-label="Full screen" onmousemove={() => app.wake()} role="presentation" transition:veil>
   <div class="picture">{#if app.video}<VideoStage hide={shown ? bar : 0} />{:else}
     {#if app.current?.artwork && app.settings.backdrop === 'blur'}<Wash src={sized(app.current.artwork, 320)} blur={70} tone="brightness(0.34)" />{/if}
     {#if app.settings.media.enabled && app.current}<div class="object"><PhysicalMedia look={{ ...media.look, rest: 'front' }} print={media.print} quiet={!shown} large /></div>{:else}<div class="cover"><Artwork item={app.current} size={1280} /></div>{/if}{/if}</div>

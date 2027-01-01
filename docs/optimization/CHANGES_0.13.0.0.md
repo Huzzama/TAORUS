@@ -80,7 +80,7 @@ New in the report: when memory rose and fell most and what was noted in the same
 
 ## Measured on Windows
 
-Five services one after the other, 20 seconds each, then waiting. Ryu's computer, 2026-12-30, an empty profile, signed out. **One run each**, so differences below 10% prove nothing. During the run of 0.13.0.0 the computer was in use and the window was clicked once.
+Five services one after the other, 20 seconds each, then waiting. The owner's computer, 2026-12-30, an empty profile, signed out. **One run each**, so differences below 10% prove nothing. During the run of 0.13.0.0 the computer was in use and the window was clicked once.
 
 | | 0.12.5.0, in memory / asked for | 0.13.0.0 |
 |---|---:|---:|
@@ -96,4 +96,4 @@ What this says:
 
 So the limit helps while you change services often, and does not lower the highest point. Lowering that would mean closing a service at once when the next one opens, and waiting for it each time you go back.
 
-The large player, the 3D objects and Ryu's own profile have not been measured again yet. That is what the 30-minute session is for.
+The large player, the 3D objects and the owner's own profile have not been measured again yet. That is what the 30-minute session is for.

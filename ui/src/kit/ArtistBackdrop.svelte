@@ -4,13 +4,14 @@
   import { sized, type Extras } from '../media/artist';
   // A wide photograph behind an artist's name, and then the artist's own moving
   // picture: silent, and only while it can be seen. It is let go when the page is left.
-  let { extras }: { extras: Extras } = $props();
+  /** `always`: it plays beside a song that has a video too, which stays hidden on these pages. */
+  let { extras, always = false }: { extras: Extras; always?: boolean } = $props();
 
   let box = $state<HTMLElement>(), film = $state<HTMLVideoElement>(), loaded = $state(false), seen = $state(false), awake = $state(!document.hidden), file = $state<string | null>(null), plays = $state(false);
   const width = Math.min(1920, Math.ceil((window.innerWidth * Math.min(2, window.devicePixelRatio)) / 320) * 320);
   // A music video, the large player or a hidden window need the computer more than this does.
   // It does not wait for the photograph: whichever comes first is shown.
-  const wanted = $derived(seen && awake && !app.settings.reduceMotion && !app.nowPlaying && !app.fullscreen && !app.video);
+  const wanted = $derived(seen && awake && !app.settings.reduceMotion && !app.nowPlaying && !app.fullscreen && (always || !app.video));
   $effect(() => {
     const o = new IntersectionObserver(([e]) => { seen = e.intersectionRatio > 0.15; }, { threshold: [0, 0.15, 0.3] });
     if (box) o.observe(box);

@@ -40,7 +40,7 @@ People who care about album art, physical media and interface craft, and who fin
 
 The research found a conflict between this vision and the providers' published rules. TIDAL's design guidelines say not to crop, animate or overlay album artwork, not to synchronise content with moving images, and not to show TIDAL content beside similar services. Its developer terms bar products that function substantially the same as TIDAL. YouTube and Spotify have related rules. Details and sources are in [PROVIDER_CAPABILITIES.md](PROVIDER_CAPABILITIES.md).
 
-The features most central to this product (artwork that transforms, procedural vinyl made from covers, visualizers) are the ones most restricted on official streaming APIs. On 2026-12-27 Ryu settled this by choosing to build an unofficial client, like SONE and YouTube Music Desktop. That frees the design but carries terms and account risks, described in [INTEGRATION_OPTIONS.md](INTEGRATION_OPTIONS.md).
+The features most central to this product (artwork that transforms, procedural vinyl made from covers, visualizers) are the ones most restricted on official streaming APIs. On 2026-12-27 the owner settled this by choosing to build an unofficial client, like SONE and YouTube Music Desktop. That frees the design but carries terms and account risks, described in [INTEGRATION_OPTIONS.md](INTEGRATION_OPTIONS.md).
 
 ## First milestone
 

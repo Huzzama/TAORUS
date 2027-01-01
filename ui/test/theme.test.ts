@@ -38,7 +38,7 @@ describe('colour themes', () => {
     const kept = { id: 'noir', background: '#112233', accent: '#ffcc00' };
     expect(coloursOf(kept)).toBe(THEMES[1].colours);
     expect(custom(kept)).toEqual({ background: '#112233', accent: '#ffcc00' });
-    expect(PROFILES.filter((p) => p.preview.length === 5)).toHaveLength(5);
+    expect(PROFILES.every((p) => p.preview.length === 5)).toBe(true);
     expect(tokens(THEMES[0].colours)['--t0']).toBe('#f7f8fa');
   });
 });

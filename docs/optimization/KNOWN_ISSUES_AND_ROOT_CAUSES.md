@@ -1,6 +1,6 @@
 # Known issues and their causes
 
-State of 2026-12-30, version **0.12.5.0**. What was done about each: [CHANGES_0.13.0.0.md](CHANGES_0.13.0.0.md). "Confirmed" means that the fault was reproduced or read in the code and fits what Ryu saw. Everything else is marked as a guess.
+State of 2026-12-30, version **0.12.5.0**. What was done about each: [CHANGES_0.13.0.0.md](CHANGES_0.13.0.0.md). "Confirmed" means that the fault was reproduced or read in the code and fits what the owner saw. Everything else is marked as a guess.
 
 | # | Issue | Cause |
 |---:|---|---|
@@ -22,7 +22,7 @@ State of 2026-12-30, version **0.12.5.0**. What was done about each: [CHANGES_0.
 - **Seen:** the sleeve turns, the record stands still and shows on both sides of it.
 - **To see it:** open the player, "Put back", then drag the object sideways or press "Turn sleeve". The same with CD and cassette.
 - **Where:** all services, all interfaces, all systems. `ui/src/media/objects/vinyl.ts`, `cd.ts`, `cassette.ts`.
-- **Evidence:** Ryu's recording of 2026-12-30 shows it for all three formats (27 s, seen as still pictures, two per second). Reproduced with half-turned objects.
+- **Evidence:** The owner's recording of 2026-12-30 shows it for all three formats (27 s, seen as still pictures, two per second). Reproduced with half-turned objects.
 - **Cause, confirmed:** sleeve and disc are neighbours in the scene. `step()` turns the sleeve, and moves the disc without knowing about that turn.
 - **Correction:** while the disc is inside, calculate its place from the case. On the way out move over to its own place.
 - **Tests:** at every angle, the inside disc must lie between front and back panel. The same with open case, on the way out, turned back, with booklet.
@@ -32,7 +32,7 @@ State of 2026-12-30, version **0.12.5.0**. What was done about each: [CHANGES_0.
 - **Seen:** the cover in strips that are shifted sideways, with blocks of colour in the gaps. Closing and opening again does not help.
 - **To see it:** play an album whose lot falls on layout 3. One in four.
 - **Where:** vinyl, all services and systems. `ui/src/media/paint.ts`, `poster()`.
-- **Evidence:** Ryu's screenshot: nine strips, gaps in the album's colours, title block intact. That is exactly what layout 3 draws.
+- **Evidence:** The owner's screenshot: nine strips, gaps in the album's colours, title block intact. That is exactly what layout 3 draws.
 - **Cause, confirmed:** **it is no damage. A layout does it on purpose.** The layout is drawn by lot, and again when the album has left memory after 45 minutes or ten other albums. So a poster that was whole comes back in strips.
 - **Not the cause:** decoding, texture reuse, races and sizes. We checked the path: each sheet is a new canvas and a new texture.
 - **Correction:** one layout for all albums, with the whole cover. No artist pictures in between.
@@ -43,7 +43,7 @@ State of 2026-12-30, version **0.12.5.0**. What was done about each: [CHANGES_0.
 - **Seen:** "Nothing here. TIDAL showed nothing here yet." Travis Scott and Violenvira fail, Post Malone works.
 - **Where:** TIDAL in **every** interface. It is not Apple Music's look. `bridge/src/tidal/index.ts`, `openPage` and `read`.
 - **How it works:** TAORUS moves TIDAL's page to `/artist/<number>` and waits for an answer whose address ends in `/artist/<number>` or `/artists/<number>`.
-- **Evidence:** answers saved from TIDAL's real page contain **several** that fit: the artist page (`/v2/artist/8847`), and two short records (`/v2/artists/8847?include=…`) with name and links only. Put through TAORUS's own code, the first gives a page with ten sections. The short ones give **exactly the message on Ryu's screenshot**.
+- **Evidence:** answers saved from TIDAL's real page contain **several** that fit: the artist page (`/v2/artist/8847`), and two short records (`/v2/artists/8847?include=…`) with name and links only. Put through TAORUS's own code, the first gives a page with ten sections. The short ones give **exactly the message on the owner's screenshot**.
 - **Cause:** the first answer to arrive is taken, whichever it is. Then it is kept for 5 minutes, and the interface keeps the empty page too, so trying again does not help.
 - **Not the cause:** search results, names, spelling, wrong numbers. The number was right, or no answer for it would have come.
 - **Still to be seen:** that this race is what happens for those two artists in a signed-in TIDAL. No account can be used in our test environment.
@@ -77,7 +77,7 @@ State of 2026-12-30, version **0.12.5.0**. What was done about each: [CHANGES_0.
   - dragging the scroll bar or using the keyboard is not noticed, so it fights with you;
   - it moves only when the line **changes**. After resizing, or when lyrics open during a long pause, nothing brings the line back;
   - times that are missing (the service has no timed lyrics) look the same as a fault.
-- **Cause, confirmed for these four.** Whether one of them is what Ryu saw is not certain.
+- **Cause, confirmed for these four.** Whether one of them is what the owner saw is not certain.
 - **Correction:** two clear states, following and reading. Scrolling by hand in any way means reading. A round button brings following back.
 - **Tests:** each way of scrolling, the button, resizing, a jump, another song.
 
@@ -108,7 +108,7 @@ State of 2026-12-30, version **0.12.5.0**. What was done about each: [CHANGES_0.
 
 ## 10. Graphics process at 400 to 700 MB
 
-- **Cause, partly confirmed:** it draws all pages together. Blur cost 115 MB and is fixed, the 3D object about 30 MB. **About 160 MB in the large player, and about 300 MB in Ryu's own profile, are not explained.** It is not WebGPU, which TAORUS does not use.
+- **Cause, partly confirmed:** it draws all pages together. Blur cost 115 MB and is fixed, the 3D object about 30 MB. **About 160 MB in the large player, and about 300 MB in the owner's own profile, are not explained.** It is not WebGPU, which TAORUS does not use.
 - **Correction:** none before the 30-minute session shows what goes along with it.
 
 ## 11. Printed twice, and too often

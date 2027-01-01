@@ -80,7 +80,9 @@ export function mock(): Backend {
       { title: 'Playlists for tonight', layout: 'shelf', items: list(8, (i) => album(i + 3, 'playlist')), all: null }, { title: 'Artists', layout: 'shelf', items: list(5, (i) => album(i, 'artist')), all: null }] };
   };
   const emit = (p: Partial<Playback>) => { playback = { ...playback, ...p }; on.playback(playback); };
-  setInterval(() => { if (playback.status === 'playing' && on) emit({ position: Math.min(playback.duration, playback.position + 1) }); }, 1000);
+  // A busy page calls late. Real players go on meanwhile, so the time that really passed counts.
+  let then = performance.now();
+  setInterval(() => { const now = performance.now(), by = (now - then) / 1000; then = now; if (playback.status === 'playing' && on) emit({ position: Math.min(playback.duration, playback.position + by) }); }, 1000);
 
   let prefs = [{ title: 'Playback', items: [{ id: 'autoplay', label: 'Autoplay', detail: 'Keeps playing similar music when your queue ends.', on: true }, { id: 'normalize', label: 'Normalize volume', detail: 'Sets the same volume level for all tracks.', on: false }] }];
   return {

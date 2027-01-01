@@ -134,7 +134,7 @@ Which facts are filled in depends on what the service says about that album. See
 
 ## Ways to handle streaming
 
-**Updated 2026-12-27:** Ryu chose to build an unofficial client. The current proposal is a form of route D that uses the official web players and avoids private keys. See [INTEGRATION_OPTIONS.md](INTEGRATION_OPTIONS.md).
+**Updated 2026-12-27:** The owner chose to build an unofficial client. The current proposal is a form of route D that uses the official web players and avoids private keys. See [INTEGRATION_OPTIONS.md](INTEGRATION_OPTIONS.md).
 
 | Route | What the user gets | Cost |
 |---|---|---|

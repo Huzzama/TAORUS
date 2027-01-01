@@ -72,6 +72,8 @@ export const apart = (a: string, b: string) => gap(fromHex(a), fromHex(b));
 /** Both mixed half and half. */
 export const blend = (a: string, b: string) => { const x = fromHex(a), y = fromHex(b); return hex([(x[0] + y[0]) / 2, (x[1] + y[1]) / 2, (x[2] + y[2]) / 2]); };
 export const strength = (h: string) => chroma(fromHex(h));
+/** The same colour, but no stronger than this. */
+export const calm = (h: string, most: number) => { const [L, a, b] = fromHex(h), c = Math.hypot(a, b); return c <= most ? h : hex([L, (a * most) / c, (b * most) / c]); };
 
 const luminance = (h: string) => { const n = parseInt(h.slice(1), 16); return 0.2126 * linear((n >> 16) / 255) + 0.7152 * linear(((n >> 8) & 255) / 255) + 0.0722 * linear((n & 255) / 255); };
 export const contrast = (a: string, b: string) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
@@ -85,4 +87,11 @@ export function readable(colour: string, ground: string, wanted = 4.5): string {
     if (l <= 0.05 || l >= 0.98) return ink(ground);
     c = shade(colour, Math.min(0.98, Math.max(0.05, l)));
   }
+}
+/** The same colour as strong as wanted, or as strong as a screen can show it. */
+export function vivid(h: string, to: number): string {
+  const [L, a, b] = fromHex(h), c = Math.hypot(a, b);
+  if (c < 0.01) return h;
+  for (let want = to; want > 0.02; want -= 0.01) { const out = hex([L, (a * want) / c, (b * want) / c]); if (gap(fromHex(out), [L, (a * want) / c, (b * want) / c]) < 0.012) return out; }
+  return h;
 }

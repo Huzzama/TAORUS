@@ -26,7 +26,7 @@ A sleeping page leaves "in memory" but stays in "asked for". Only closing it giv
 
 ## Memory by process
 
-Measured on Ryu's laptop, 0.11.0.0, one service, idle:
+Measured on the owner's laptop, 0.11.0.0, one service, idle:
 
 | Process | In memory | What it does |
 |---|---:|---|
@@ -72,7 +72,7 @@ What the large player adds, about 295 MB before the changes:
 - The canvas needs more on top: width × height × 4 bytes, several times over for smoothing. At 1,700 × 1,000 points with four samples that is about 60 MB. **Calculated, not measured.** The canvas is limited to 1,700 points on its longer side.
 - The textures must stay while the object can be seen. All of them, and the whole WebGL context, go when the player is closed.
 
-**Open question, measured but not explained:** the graphics process holds about **458 MB** idle in Ryu's own profile and about **157 MB** in an empty one, at the same window size. It is there from the first seconds. Covers, blur and glass were ruled out. The first suspect is what Apple's signed-in page shows. Since 0.12.5.0 the measuring session counts pictures, films and canvases on every page, to find it.
+**Open question, measured but not explained:** the graphics process holds about **458 MB** idle in the owner's own profile and about **157 MB** in an empty one, at the same window size. It is there from the first seconds. Covers, blur and glass were ruled out. The first suspect is what Apple's signed-in page shows. Since 0.12.5.0 the measuring session counts pictures, films and canvases on every page, to find it.
 
 ## Processor
 

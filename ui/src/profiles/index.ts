@@ -7,11 +7,13 @@ import type { ProviderId } from '../../../shared';
 import type { Profile } from '../lib/profile.svelte';
 import apple from './apple/profile';
 import deezer from './deezer/profile';
+import editorial from './editorial/profile';
 import spotify from './spotify/profile';
 import tidal from './tidal/profile';
+import y2k from './y2k/profile';
 import ytmusic from './ytmusic/profile';
 
-export const PROFILES: Profile[] = [tidal, ytmusic, deezer, spotify, apple];
+export const PROFILES: Profile[] = [tidal, ytmusic, deezer, spotify, apple, editorial, y2k];
 
 /** The one that is chosen, or the one that belongs to the service. `failed`: do not show these on our own account. */
 export const profileFor = (setting: string, provider: ProviderId, failed: ReadonlySet<string> = new Set()): Profile | null => {

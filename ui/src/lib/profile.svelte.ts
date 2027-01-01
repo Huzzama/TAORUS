@@ -22,6 +22,10 @@ export interface Profile extends Optioned {
   media: MediaStyle;
   /** For its small picture: page, side bar, tile, words, accent. */
   preview: [string, string, string, string, string];
+  /** Settings and the full screen come and go softly here. Without it they appear at once. */
+  soft?: boolean;
+  /** It draws its own full screen, whenever `app.fullscreen` is set. Without it the shared one is shown. */
+  full?: boolean;
   /** `theme`: wears the shared colour themes. `own`: has its own colours. */
   colours: 'theme' | 'own';
   /** It uses the choice between a blurred cover and one colour behind the player. */

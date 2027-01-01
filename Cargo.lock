@@ -3695,7 +3695,7 @@ dependencies = [
 
 [[package]]
 name = "taorus"
-version = "0.16.0+0"
+version = "0.22.0+0"
 dependencies = [
  "gtk",
  "keyring",
@@ -3717,7 +3717,7 @@ dependencies = [
 
 [[package]]
 name = "taorus-core"
-version = "0.16.0+0"
+version = "0.22.0+0"
 dependencies = [
  "serde",
  "serde_json",

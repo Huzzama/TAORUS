@@ -1,18 +1,68 @@
 # Implementation status
 
-Version 0.16.0.0, updated 2026-12-31. This is the record of what exists and what has been seen working. Anything not listed as working is not claimed.
+Version 0.22.0.0, updated 2027-01-01. This is the record of what exists and what has been seen working. Anything not listed as working is not claimed.
 
 ## Where each service stands
 
 | Service | Interface | Reading | Playing | Library | Stage |
 |---|---|---|---|---|---|
-| YouTube Music | Built | Works | Works, used by Ryu on Windows | Works | Manually tested on Windows and Linux |
-| TIDAL | Built | Works | Works | Works | Parts used by Ryu, sound quality change corrected in 0.14.1.0, not confirmed with an account |
-| Deezer | Built | Works | Works | Works | Main functions used by Ryu on Windows |
-| Spotify | Built | Works | Works | Works | Main functions used by Ryu on Windows |
-| Apple Music | Built | Works | Works | Works | Main functions used by Ryu on Windows |
+| YouTube Music | Built | Works | Works, used by the owner on Windows | Works | Manually tested on Windows and Linux |
+| TIDAL | Built | Works | Works | Works | Parts used by the owner, sound quality change corrected in 0.14.1.0, not confirmed with an account |
+| Deezer | Built | Works | Works | Works | Main functions used by the owner on Windows |
+| Spotify | Built | Works | Works | Works | Main functions used by the owner on Windows |
+| Apple Music | Built | Works | Works | Works | Main functions used by the owner on Windows |
 
-On 2026-12-30 Ryu signed in to all five services and found their main functions working. Which details were tried was not listed, so the older sections below keep what was known when they were written.
+On 2026-12-30 the owner signed in to all five services and found their main functions working. Which details were tried was not listed, so the older sections below keep what was known when they were written.
+
+## 0.21, less memory
+
+All numbers, before and after, are in [REPORT_0.21.0.0.md](REPORT_0.21.0.0.md). Linux in a container without a graphics card, Windows on one laptop, both signed out.
+
+## 0.20, a ring and a full screen for Y2K Chrome
+
+| What | State |
+|---|---|
+| Ring around vinyl and CD, frame around cassettes and closed covers | Looked at with made-up music |
+| Full screen of its own, also in a tall window, player melts away when quiet | Looked at with made-up music |
+| Full screen with a real music video | Not seen yet, only with a stand-in |
+| Graphics programs made beside the page, pictures sent one by one | Works in the test browser. Windows numbers: not measured yet |
+
+## 0.19, Y2K Chrome as a prototype
+
+| What | State |
+|---|---|
+| Album, artist, home, library, search, large player | Looked at in a browser with made-up music and one public-domain photograph, in windows from 620 to 1920 wide |
+| Without 3D, and with reduced motion | Looked at. Pages are complete, the metal is missing or stands still |
+| Very quick page changes (90, one every 35 ms) | One page left, the right one, music position went on. In the browser with 3D switched off. With 3D only 15 in a row, because this computer draws without a graphics card |
+| Leaving the profile | Its 3D picture is released each time |
+| Readable colours | 200 made-up covers: titles at least 6.9 to 1, small facts 4.5 to 1 |
+| Windows, YouTube Music, signed out, real covers, 0.19.0.0 | 1920 x 1052 at 120 pictures a second. Standing and scrolling a list of 100: median 8.3 ms, longest 11.9 ms. Page changes: longest 20 to 43 ms. Opening the player with a 3D record: 112 ms. 30 changes in a row: longest 54.5 ms. The music position never jumped |
+| Load on the same computer, standing still without music | Home: 8.7% of one processor core and 4.7% of the graphics card (Editorial: 0.6% and 0). Artist with film: 17.8% and 17.7%. Large player with record and music: 60% and 25% |
+| Memory | 739 MB on Home, 1867 MB after the whole run. Whether it keeps growing was **not checked** |
+| Ten visual faults found there | Repaired in 0.19.0.1, looked at with made-up music only |
+| Signed-in libraries, other services, film together with music | **Not tested** |
+| Linux app | **Not tested** |
+| Holographic glass, own packaging prints, own full screen and settings | Not built |
+
+## 0.22, Editorial designed again
+
+| What | State |
+|---|---|
+| Home, record, artist, library, search, large player, lyrics, full screen | Looked at in a browser with made-up music, in four window sizes |
+| Spine: seeking with mouse and keys, leaving and returning in full screen | Tested in a browser |
+| Real services, signed-in accounts, Linux app | See [changes](CHANGES_0.22.0.0.md). **Not tested** with accounts |
+| Settings in Editorial's own look | Not built, the shared ones are used |
+
+## 0.17 and 0.18, Editorial as a prototype
+
+| What | State |
+|---|---|
+| Page of an album, playlist or mix | Looked at in a browser, with made-up music and real covers, in seven window sizes |
+| Other pages of Editorial | Work with made-up music. Plain on purpose |
+| Windows, real services, signed out, 0.17.0.0 | 13 pages of YouTube Music, TIDAL and Deezer. Colours, playing, menus, back and 14 changes of interface without a pause (an advert played during part of it). It showed ten faults |
+| Those faults, repaired in 0.17.1.0 | [List](CHANGES_0.17.1.0.md). All ten seen on Windows with real music. The scrollbar was then wrong on dark pages, repaired in 0.17.1.1 |
+| Movement between pages, player, full screen, settings, 0.18.0.0 | Windows, YouTube Music, signed out: one page left after every change, right colours, scroll place kept, music without a jump. Longest frames: 46 ms between pages, 73 ms opening the player, 101 and 136 ms into and out of full screen with the 3D record. In 4 of 24 changes the picture stood still for 350 to 490 ms, cause unknown, also seen once in the YouTube Music Default |
+| Spotify and Apple Music in Editorial, signed-in pages, Linux app | **Not tested** |
 
 ## 0.16.0.0, the ground under the interfaces
 
@@ -121,7 +171,7 @@ Details: [VINYL_MATERIALS.md](VINYL_MATERIALS.md), [BOOKLET_AND_RESEARCH.md](BOO
 | Lossless and Dolby Atmos | Apple keeps them for its own apps |
 | Favourite songs, sharing, "Suggest Less", profiles, radio episodes, Replay | **Not built** |
 | Apple's sign-in page | Opens inside the page, seen in Chrome. Completing it is **not tested** |
-| Apple Music Default | Seen in Chrome with sample data beside Ryu's screenshots, 50 checks. Seen with real data in the Linux app |
+| Apple Music Default | Seen in Chrome with sample data beside the owner's screenshots, 50 checks. Seen with real data in the Linux app |
 | Windows and macOS | The code passes both compilers' checks. Not run |
 
 ## 0.8.0.0, Spotify
@@ -135,7 +185,7 @@ Details: [VINYL_MATERIALS.md](VINYL_MATERIALS.md), [BOOKLET_AND_RESEARCH.md](BOO
 | Playing on Linux | Expected not to work: Spotify needs Widevine, which Linux's web view does not have |
 | Playing on Windows and macOS | **Not tested** |
 | Credits, song radio, sound quality setting, video | **Not built**, and marked unavailable |
-| Spotify Default | Seen in Chrome with sample data beside Ryu's screenshots, 36 checks. Seen with real data in the Linux app |
+| Spotify Default | Seen in Chrome with sample data beside the owner's screenshots, 36 checks. Seen with real data in the Linux app |
 | Windows and macOS | The code passes both compilers' checks. Not run |
 
 ## 0.7.1.0, signing in to Deezer
@@ -150,7 +200,7 @@ Details: [VINYL_MATERIALS.md](VINYL_MATERIALS.md), [BOOKLET_AND_RESEARCH.md](BOO
 
 | What | State |
 |---|---|
-| Home, album, artist, playlist, search, suggestions, library, queue, credits, lyrics, sound panel, menus, settings, folded side bar, portrait | Seen in Chrome with sample data, beside Ryu's screenshots |
+| Home, album, artist, playlist, search, suggestions, library, queue, credits, lyrics, sound panel, menus, settings, folded side bar, portrait | Seen in Chrome with sample data, beside the owner's screenshots |
 | The same with Deezer's real page | Home, search, an artist, playing, queue, lyrics and a record seen in the Linux app, signed out |
 | Records, CDs and cassettes in this interface | Seen in Chrome with sample data |
 | TIDAL Default and YouTube Music Default after the shared parts changed | Earlier tests repeated and passed, see the table of tests |
@@ -181,7 +231,7 @@ Details: [VINYL_MATERIALS.md](VINYL_MATERIALS.md), [BOOKLET_AND_RESEARCH.md](BOO
 
 ## In one paragraph
 
-**0.5.0.0 makes every object turn around, brings them to TIDAL, and adds stories with sources to the booklets.** Ryu used records, CDs and cassettes of 0.4.0.0 on Windows with real YouTube Music. On TIDAL they stayed flat, because its image host does not let pages draw with covers. The new way to load them was tested against the real host on Linux, but not yet in TAORUS with a TIDAL account.
+**0.5.0.0 makes every object turn around, brings them to TIDAL, and adds stories with sources to the booklets.** The owner used records, CDs and cassettes of 0.4.0.0 on Windows with real YouTube Music. On TIDAL they stayed flat, because its image host does not let pages draw with covers. The new way to load them was tested against the real host on Linux, but not yet in TAORUS with a TIDAL account.
 
 ## Physical media: where each part stands
 
@@ -272,7 +322,7 @@ Details: [VINYL_MATERIALS.md](VINYL_MATERIALS.md), [BOOKLET_AND_RESEARCH.md](BOO
 
 ## Everything else: what has been seen
 
-**PC** means Ryu's Windows PC, signed in, with 0.2.0. **Live** means the real service in the real app on Linux, signed out. **Stand-in** means automated tests against an imitation of the page. **Built** means written and type-checked only.
+**PC** means the owner's Windows PC, signed in, with 0.2.0. **Live** means the real service in the real app on Linux, signed out. **Stand-in** means automated tests against an imitation of the page. **Built** means written and type-checked only.
 
 | Feature | YouTube Music | TIDAL |
 |---|---|---|
@@ -310,7 +360,7 @@ Details: [VINYL_MATERIALS.md](VINYL_MATERIALS.md), [BOOKLET_AND_RESEARCH.md](BOO
 
 ### TIDAL may be giving 30-second previews
 
-Ryu's TIDAL screenshots show a "Preview" button and a length of 0:30 while signed in. TIDAL does this when an account has no active subscription, but we have not confirmed that is the reason. TAORUS now shows "Preview" when TIDAL sends a sample, and cannot turn it into a full track.
+The owner's TIDAL screenshots show a "Preview" button and a length of 0:30 while signed in. TIDAL does this when an account has no active subscription, but we have not confirmed that is the reason. TAORUS now shows "Preview" when TIDAL sends a sample, and cannot turn it into a full track.
 
 ## Differences between the services
 
@@ -331,13 +381,13 @@ From 0.4.0.0 the check also covers album facts, covers for records, 3D and the s
 
 From 0.3.1.0 the file starts with the version that made it, and also covers music videos, the way back to a song and playlist covers.
 
-Results on 2026-12-28, YouTube Music: 32 of 33 on Ryu's PC with 0.2.0, signed in. On Linux with 0.3.1.0, signed out, 23 of 24 lines worked, where seeking to 1:10 failed because of the limit below. Two groups were skipped: the Song and Video switch, and everything that needs an account.
+Results on 2026-12-28, YouTube Music: 32 of 33 on the owner's PC with 0.2.0, signed in. On Linux with 0.3.1.0, signed out, 23 of 24 lines worked, where seeking to 1:10 failed because of the limit below. Two groups were skipped: the Song and Video switch, and everything that needs an account.
 
 On 2026-12-29 with 0.4.0.0, same place, signed out: 24 of 26 lines worked. Seeking failed because of the limit below. "Album facts for records" failed because the check itself overlooked albums made of videos, which is corrected and not run again.
 
 ### The one-minute limit
 
-In our cloud container YouTube sends only the first 60 seconds of a song to a signed-out visitor, and refuses jumps beyond that. Chrome on YouTube's own site refused the same jumps, so TAORUS is not the cause. We think YouTube limits signed-out visitors from data centres. TAORUS says so and does not try to get around it. Playback on Ryu's PC was reported as correct, but nobody has yet noted whether a whole song played to the end.
+In our cloud container YouTube sends only the first 60 seconds of a song to a signed-out visitor, and refuses jumps beyond that. Chrome on YouTube's own site refused the same jumps, so TAORUS is not the cause. We think YouTube limits signed-out visitors from data centres. TAORUS says so and does not try to get around it. Playback on the owner's PC was reported as correct, but nobody has yet noted whether a whole song played to the end.
 
 ## Not tested anywhere
 

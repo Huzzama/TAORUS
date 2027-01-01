@@ -3,15 +3,16 @@
   import ObjectNotes from './ObjectNotes.svelte';
   import ObjectTools from './ObjectTools.svelte';
   import type { Look } from './objects/common';
+  import type { Bounds } from './theater';
   import type { Print } from './paint';
   // The album object with its buttons and notes below it, as the default interfaces and the full
   // screen show it. A profile that arranges them itself takes the three parts one by one.
-  let { look, print, quiet = false, large = false }: { look: Look; print: Print; quiet?: boolean; large?: boolean } = $props();
+  let { look, print, quiet = false, large = false, bounds = $bindable() }: { look: Look; print: Print; quiet?: boolean; large?: boolean; bounds?: () => Bounds | null } = $props();
   let object = $state<AlbumObject>(), on = $state(false), failed = $state(false);
 </script>
 
 <div class={['media', { quiet }]}>
-  <AlbumObject bind:this={object} bind:on bind:failed {look} {print} {large} />
+  <AlbumObject bind:this={object} bind:on bind:failed bind:bounds {look} {print} {large} />
   {#if on}
     <ObjectTools {quiet} {large} />
     <ObjectNotes {quiet} />

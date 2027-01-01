@@ -19,6 +19,6 @@
   .name :global(h1) { transition: opacity 300ms; }
   .lettered :global(h1) { opacity: 0; }
   /* As wide as fits, but not towering over the page. */
-  img { position: absolute; left: var(--logo-left, 0); bottom: 0; width: min(100%, var(--logo-width, 460px), 170px * var(--ratio)); min-width: min(300px, 70cqi, 150px * var(--ratio)); height: auto; translate: var(--logo-shift, 0); opacity: 0; transition: opacity 500ms; filter: drop-shadow(0 2px 18px #00000073); }
+  img { position: absolute; left: var(--logo-left, 0); bottom: 0; width: min(100%, var(--logo-width, 460px), var(--logo-height, 170px) * var(--ratio)); min-width: min(300px, 70cqi, 150px * var(--ratio)); height: auto; translate: var(--logo-shift, 0); opacity: 0; transition: opacity 500ms; filter: drop-shadow(0 2px 18px #00000073); }
   .lettered img { opacity: 1; }
 </style>

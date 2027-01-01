@@ -2,6 +2,118 @@
 
 Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#versions). Versions before 0.3.1.0 had three numbers.
 
+## 0.22.0.0
+
+2027-01-01. **Why this number:** minor. The Editorial interface is designed again. [What changed and why](docs/CHANGES_0.22.0.0.md).
+
+- The bar at the bottom is gone. The player is the spine of the issue: at the left, in the colour of the song, with its name along it, and it fills while the song plays.
+- Home opens with three blocks of colour from its first three records. Artists open with a photograph, or their moving picture, and their name as large as the page.
+- The large player is a spread of two pages, and the lyrics are a poster. Editorial has its own full screen.
+- The library is a register with the cover of the line you point at. Sections take turns between three layouts.
+- The other interfaces are unchanged.
+
+## 0.21.0.3
+
+2027-01-01. **Why this number:** build. Not published.
+
+- Y2K Chrome: the metal is drawn in one piece again, as before 0.21.0.1. The strips saved only about 10 MB in the end and cost the graphics card 40% more on Home. It still drifts with 20 pictures a second instead of 24.
+
+## 0.21.0.2
+
+2027-01-01. **Why this number:** build. What the measuring of 0.21.0.1 showed. Not published.
+
+- Windows: scripts keep less memory in reserve.
+- The metal is drawn in two strips instead of four, strips without metal are left out, and it drifts with 20 pictures a second. Four strips had cost the graphics card half as much work again.
+
+## 0.21.0.1
+
+2027-01-01. **Why this number:** build. Less graphics memory in Y2K Chrome, and one thing of 0.21.0.0 taken back. Not published.
+
+- The metal is drawn in four strips, one after the other in the same small place. It looks the same, and its smooth edges need a quarter of the memory.
+- The clean-up on Windows is gone. Careful measuring showed that the web view does the same by itself 15 to 25 seconds later.
+
+## 0.21.0.0
+
+2027-01-01. **Why this number:** minor. TAORUS asks for much less memory, most of all on Linux. Not published. Explained with all numbers in [docs/REPORT_0.21.0.0.md](docs/REPORT_0.21.0.0.md).
+
+- Linux: each page gives memory back while the program runs, covers are painted on the processor's cores instead of being kept by the graphics driver, and an empty service page closes before the next one opens.
+- Every system: only one other service stays open, and only if a song is waiting in it.
+- Y2K Chrome: the metal comes to a stand when music is paused, and then nothing at all is drawn. The ring leaves room for the buttons, and for the song list inside an open sleeve.
+- On fast displays a turning record is drawn 40 times a second instead of 60. While you touch it, it is 60 again.
+
+## 0.20.0.0
+
+2027-01-01. **Why this number:** minor. Y2K Chrome has a full screen of its own. Not published. Explained in [docs/CHANGES_0.20.0.0.md](docs/CHANGES_0.20.0.0.md).
+
+- Full screen in Y2K Chrome: the record, CD or cassette in its ring of liquid metal, the name in mixed letters, the colours of the record. The metal player melts away while nobody moves the mouse, and comes back.
+- A ring of metal surrounds the disc itself, follows it and turns with it. Cassettes and closed covers stand in a frame. The arms are gone.
+- Opening a record holds the page up for a shorter time: the graphics driver prepares it on other processor cores, and its pictures are sent one by one. This counts for every interface.
+
+## 0.19.1.0
+
+2026-12-31. **Why this number:** patch. Y2K Chrome looks the same and asks much less of the computer. Not published. Explained in [docs/CHANGES_0.19.1.0.md](docs/CHANGES_0.19.1.0.md).
+
+## 0.19.0.1
+
+2026-12-31. **Why this number:** build. Repairs to Y2K Chrome after its first run on a real computer. Not published.
+
+- Large player: the title stands beside the record instead of behind the claws. The claws are smaller, and their buttons are free.
+- The time line has a dark or light edge, so it can be seen on every page.
+- Artist: what is read stands in shade, also over a bright film. The film now also plays while a song with a video plays.
+- Home: covers fit better between the strands. The player no longer reaches the spine.
+- Thorns end in one clean point, without crumbs.
+
+## 0.19.0.0
+
+2026-12-31. **Why this number:** minor. A second profile of our own, **Y2K Chrome**, as a prototype. Not published. Explained in [docs/CHANGES_0.19.0.0.md](docs/CHANGES_0.19.0.0.md).
+
+- Choose it in Settings, General, Interface: "Y2K Chrome (prototype)". It works with every service.
+- Liquid metal stands on every page: a spine with one thorn for each song, a web that holds records, blades around an artist, claws around the record that plays.
+- The player has no bar. It is a piece of metal with the buttons in its rings, and time runs along its blade.
+
+## 0.18.0.1
+
+2026-12-31. **Why this number:** build. Two repairs to the one before. Not published.
+
+- A video waits until the large player has risen. Before, it appeared about half a second too early.
+- The title in the large player has stronger thin lines too.
+
+## 0.18.0.0
+
+2026-12-31. **Why this number:** minor. Editorial learns to move, and its titles are easier to read. Not published. Explained in [docs/CHANGES_0.18.0.0.md](docs/CHANGES_0.18.0.0.md).
+
+- **Titles have one clear colour** and stronger thin lines.
+- **Every change of page moves:** Home, Library, Search, artists and records, the large player, Lyrics, Queue, Credits, full screen, Settings, menus.
+- The five Defaults are as they were.
+
+## 0.17.1.2
+
+2026-12-31. **Why this number:** build. Two small repairs below the songs of a record. Not published.
+
+- The strip behind the places turns to paper when the coloured part of the page ends.
+- A long name under a large cover no longer shows the top of a third line.
+
+## 0.17.1.1
+
+2026-12-31. **Why this number:** build. One repair to the one before. Not published.
+
+- The scrollbar beside a record takes the record's colour. In 0.17.1.0 it was a light strip on dark pages, without a visible handle.
+
+## 0.17.1.0
+
+2026-12-31. **Why this number:** patch. It only repairs the Editorial prototype. Not published. Explained in [docs/CHANGES_0.17.1.0.md](docs/CHANGES_0.17.1.0.md).
+
+- Menus can be read again, long descriptions stay in their column, and song names are no longer cut in half.
+- The cover travels correctly on the way back and from search results.
+- The wide headings appear as designed in the built app, and the last letters of a title are whole.
+
+## 0.17.0.0
+
+2026-12-31. **Why this number:** minor. It adds an interface and changes none. Not published. Explained in [docs/CHANGES_0.17.0.0.md](docs/CHANGES_0.17.0.0.md).
+
+- **Editorial, as a prototype.** The page of an album, playlist or mix is designed: the title is the picture, and the colour comes from the cover. Every other page works and is still plain.
+- Choose it in Settings under Interface. The five Defaults are as they were.
+
 ## 0.16.0.0
 
 2026-12-31. **Why this number:** minor. Interfaces get their own folder, options and a safety net. Nothing is taken away and the five Defaults look the same. Explained in [docs/CHANGES_0.16.0.0.md](docs/CHANGES_0.16.0.0.md).
@@ -27,7 +139,7 @@ Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#
 
 ## 0.14.1.0
 
-2026-12-30. **Why this number:** patch. It repairs what Ryu found while using 0.14.0.0: empty photobooks and booklets, TIDAL's sound quality, a black area over the page, and moving covers that were missing. Details in [docs/CHANGES_0.14.1.0.md](docs/CHANGES_0.14.1.0.md).
+2026-12-30. **Why this number:** patch. It repairs what the owner found while using 0.14.0.0: empty photobooks and booklets, TIDAL's sound quality, a black area over the page, and moving covers that were missing. Details in [docs/CHANGES_0.14.1.0.md](docs/CHANGES_0.14.1.0.md).
 
 - **Photographs were thrown away:** Wikimedia now sends them from another address, which TAORUS did not accept. Almost every photobook was empty because of it.
 - Photographs are also found by who is shown on them. Fans in costume are left out. If there is none from the time of the release, the nearest years are shown, and the book says so.
@@ -105,7 +217,7 @@ Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#
 
 2026-12-30. **Why this number:** patch. The measuring session answers one more question.
 
-- **The report says what each page holds:** how many pictures, films and canvases, and how much they take unpacked. Numbers only, never what they show. This is to find out why the graphics process needs about 300 MB more in Ryu's own profile than in an empty one.
+- **The report says what each page holds:** how many pictures, films and canvases, and how much they take unpacked. Numbers only, never what they show. This is to find out why the graphics process needs about 300 MB more in the owner's own profile than in an empty one.
 - The last kind of Apple Music pictures that still came too large is loaded at a fitting size.
 
 ## 0.12.4.0
@@ -179,7 +291,7 @@ Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#
 2026-12-30. **Why this number:** minor. A fifth service and a fifth interface. The structure stays the same.
 
 - **Apple Music, still being tested.** Home, New, Radio, categories, search with proposals, albums, artists, playlists, credits, queue and music videos work on Apple's official page, signed out. Songs then play as samples of 90 seconds. Library, own playlists, favourites, stations, lyrics from Apple, sound quality and Autoplay are built, and wait for a first run with an account.
-- **Apple Music Default.** From Ryu's screenshots: a lighter column of places, a window that takes the colour of the album in front, a floating player, wide artist pictures, lyrics beside the page, a player in the colours of the cover, and a portrait layout. Records, CDs and cassettes work in it.
+- **Apple Music Default.** From the owner's screenshots: a lighter column of places, a window that takes the colour of the album in front, a floating player, wide artist pictures, lyrics beside the page, a player in the colours of the cover, and a portrait layout. Records, CDs and cassettes work in it.
 - Menus show the sign that a service uses for keeping something, such as a plus, instead of always a heart.
 - An empty search is now a place to browse from, for interfaces that offer it.
 
@@ -188,14 +300,14 @@ Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#
 2026-12-30. **Why this number:** minor. A fourth service and a fourth interface. The structure stays the same.
 
 - **Spotify, still being tested.** Home, Browse, search with proposals, albums, artists and playlists work on Spotify's official page, signed out. Playing, queue, library, Liked Songs, own playlists and lyrics are built after the page's own functions, and wait for a first run with an account.
-- **Spotify Default.** A dark interface from Ryu's screenshots: library at the left, page in the middle, the song or the queue at the right, coloured heads, lyrics over the page, a large player, and a portrait layout. Records, CDs and cassettes work in it.
+- **Spotify Default.** A dark interface from the owner's screenshots: library at the left, page in the middle, the song or the queue at the right, coloured heads, lyrics over the page, a large player, and a portrait layout. Records, CDs and cassettes work in it.
 - **Services still being tested have a switch.** Settings, General. It replaces starting TAORUS with `TAORUS_TRY`.
 - **Artist and album names open again in Deezer.** A click on one under a song did nothing.
 - Why Deezer cannot be signed in through your own browser is written in [new providers](docs/NEW_PROVIDERS.md#signing-in-to-deezer-in-your-own-browser).
 
 ## 0.7.1.0
 
-2026-12-29. **Why this number:** patch. One correction, found by Ryu on macOS.
+2026-12-29. **Why this number:** patch. One correction, found by the owner on macOS.
 
 - **Signing in to Deezer with Google, Apple or Facebook.** Deezer opens these in a second window, and TAORUS did not let any page open one, on any system. Now these three sign-in pages may, while the official page is in sight. Everything else a page tries to open stays closed. The window closes by itself when Deezer goes on.
 - On macOS, Deezer's page also learns the version of the Safari on that Mac, as YouTube Music's page already does.
@@ -205,7 +317,7 @@ Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#
 
 2026-12-29. **Why this number:** minor. A third interface. The structure stays the same.
 
-- **Deezer Default.** A light interface for Deezer, from Ryu's screenshots: foldable side bar, home, search with a best result, albums, playlists, artists with tabs, library, queue, credits, lyrics, sound panel, menus, settings, and a portrait layout. Records, CDs and cassettes work in it. Deezer itself is still for trying, with `TAORUS_TRY=deezer`.
+- **Deezer Default.** A light interface for Deezer, from the owner's screenshots: foldable side bar, home, search with a best result, albums, playlists, artists with tabs, library, queue, credits, lyrics, sound panel, menus, settings, and a portrait layout. Records, CDs and cassettes work in it. Deezer itself is still for trying, with `TAORUS_TRY=deezer`.
 - **Every top song of a Deezer artist plays.** Before, only the first one did, and nothing followed it.
 - **Lyrics no longer follow along in a 30-second sample.** A sample starts somewhere inside the song, so the marked line was wrong. The words are still shown. This applies to every service.
 - New typefaces: Inter and Archivo, both under the SIL Open Font License.
@@ -276,7 +388,7 @@ Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#
 - TIDAL Explore, search, "Show all" and the library rewritten from the 0.2.0 check report.
 - YouTube Music repeat fixed.
 - The app says when TIDAL sends 30-second previews.
-- Layout fixes from Ryu's screenshots.
+- Layout fixes from the owner's screenshots.
 
 ## 0.2.0
 

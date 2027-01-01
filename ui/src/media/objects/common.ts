@@ -37,6 +37,8 @@ export interface Look {
   rest: 'front' | 'peek';
   /** A needle that follows the music. */
   arm: boolean;
+  /** How much farther away it stands while its disc is inside, for a profile that puts something around it. 1: not at all. */
+  air?: number;
 }
 /** Everything a profile decides about physical media. */
 export interface MediaStyle { look: Look; print: Print }
@@ -68,6 +70,8 @@ export interface Prop {
   frame(pose: Pose): Frame;
   /** How far to the left and right its disc is right now. */
   reach?(): [number, number];
+  /** What the music is on: the record, disc or cassette, half as wide and high as given, and how far it is out (0 to 1). `cover`: what it lies in, closed. */
+  core(): { of: Object3D; w: number; h: number; round: boolean; out: number; cover: Frame };
   /** Prints everything again, for facts that arrived later. */
   reprint(content: Content, now: Now): void;
   /** Prints only what names the current song. */

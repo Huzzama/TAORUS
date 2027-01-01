@@ -3,3 +3,4 @@ target/
 gen/
 ui/dist/
 bridge/dist/
+src-tauri/permissions/

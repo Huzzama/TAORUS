@@ -140,6 +140,7 @@ export class Cassette implements Prop {
     return moving || speeding || seeking || this.#spin.value > 0;
   }
 
+  core = () => ({ of: this.#tape, w: W / 2, h: H / 2, round: false, out: this.#out.value, cover: { x: -0.28, y: 0, w: CASE.w, h: CASE.h } });
   frame(p: Pose): Frame {
     if (p.extra) return { x: 0, y: 0, ...opened(PAGE, p) };
     if (p.open) return { x: p.out ? -0.12 : -0.6, y: 0, w: p.out ? 2.6 : 1.6, h: 1.2 };
