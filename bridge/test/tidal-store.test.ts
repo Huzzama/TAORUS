@@ -99,6 +99,31 @@ describe('TIDAL adapter on a stand-in page', () => {
     expect(last('queue').queue).toMatchObject({ index: 1, items: [{ title: 'Song 1' }, { title: 'Song 2' }, { title: 'Song 3' }] });
   });
 
+  it('follows the player that is heard when a song repeats in the other one', async () => {
+    await ask({ op: 'playItem', item: track(1), shuffle: false });
+    const player = () => {
+      const el = page.document.body.appendChild(page.document.createElement('video')), is: any = { currentSrc: '', paused: true, ended: false, currentTime: 0, duration: NaN, readyState: 4 };
+      for (const k in is) Object.defineProperty(el, k, { get: () => is[k] });
+      return { el, is };
+    }, one = player(), two = player();
+    const now = async (type: string, { el }: { el: any }) => { el.dispatchEvent(new page.Event(type)); await new Promise((r) => setTimeout(r, 5)); return last('playback').playback; };
+    Object.assign(one.is, { currentSrc: 'blob:1', paused: false, currentTime: 179, duration: 180 });
+    expect(await now('playing', one)).toMatchObject({ item: { title: 'Song 1' }, position: 179, duration: 180 });
+    // The same song waits in the other player and does not count yet.
+    Object.assign(two.is, { currentSrc: 'blob:2', duration: 180 });
+    expect(await now('loadedmetadata', two)).toMatchObject({ position: 179 });
+    // For a moment both play. Then the first stays at its end and keeps its source.
+    Object.assign(two.is, { paused: false, currentTime: 0.2 });
+    expect(await now('playing', two)).toMatchObject({ position: 0.2, duration: 180 });
+    Object.assign(one.is, { paused: true, ended: true, currentTime: 180 }); two.is.currentTime = 1.4;
+    expect(await now('ended', one)).toMatchObject({ item: { title: 'Song 1' }, position: 1.4 });
+    // Paused, it is still the one that was heard. And back again at the next repeat.
+    two.is.paused = true;
+    expect(await now('pause', two)).toMatchObject({ position: 1.4 });
+    Object.assign(two.is, { currentTime: 180, ended: true }); Object.assign(one.is, { paused: false, ended: false, currentTime: 0.1 });
+    expect(await now('playing', one)).toMatchObject({ position: 0.1 });
+  });
+
   it('edits the queue, and refuses when it changed in the meantime', async () => {
     await ask({ op: 'playItem', item: track(1), shuffle: false });
     await ask({ op: 'queueAdd', item: track(2), next: false });

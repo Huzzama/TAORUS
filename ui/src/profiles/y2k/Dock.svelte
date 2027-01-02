@@ -20,7 +20,7 @@
     return () => { metal = null; };
   });
   const [[ax, ay], [bx, by], [ex, ey]] = [BLADE.from, BLADE.by, BLADE.to];
-  const part = $derived(p.duration ? Math.min(1, app.position / p.duration) : 0);
+  const part = $derived(p.duration ? Math.min(1, app.shown / p.duration) : 0);
   /** The light ends under the pointer of the slider: the place on the curve with this distance from the left. */
   const at = $derived.by(() => {
     const x = ax + (ex - ax) * part, a = ax - 2 * bx + ex, b = 2 * (bx - ax), t = Math.abs(a) < 1e-6 ? (x - ax) / b : (-b + Math.sqrt(Math.max(0, b * b - 4 * a * (ax - x)))) / (2 * a), u = 1 - t;
@@ -38,7 +38,7 @@
   <svg viewBox="0 0 820 220" aria-hidden="true"><g transform="translate(190 112)">
     <clipPath id="y2k-time"><rect x={ax - 30} y="-120" width={at.x - ax + 30} height="240" /></clipPath>
     <g fill="none" stroke-linecap="round" clip-path="url(#y2k-time)"><path d={line} stroke="var(--on-accent)" stroke-width="12" /><path d={line} stroke="var(--accent)" stroke-width="6" /></g>
-    {#if !idle}<path class="star" d={STAR} fill="var(--accent)" stroke="var(--on-accent)" stroke-width="2" transform="translate({at.x} {at.y})" />{/if}
+    {#if !idle}<path class={['star', { held: app.held !== null }]} d={STAR} fill="var(--accent)" stroke="var(--on-accent)" stroke-width="2" transform="translate({at.x} {at.y})" />{/if}
   </g></svg>
   <span class="keys" data-stage="transport">
     <button class="ring back" {...c.previous()}><Icon name="previous" size={24} /></button>
@@ -49,7 +49,7 @@
   {#key app.current?.id}<div class="song" data-stage="title">
     <button class="clip name" dir="auto" disabled={idle} onclick={() => { if (app.fullscreen) app.setFullscreen(false); else app.nowPlaying = !app.nowPlaying; }}>{p.advert ? 'Ad' : (app.current?.title ?? 'Nothing playing')}</button>
     <span class="clip by">{#if p.advert}Your music continues after this{:else if p.error}{p.error}{:else if app.current}<Links item={app.current} />{:else}Choose something to start{/if}</span>
-    <span class="clock">{clock(app.position) || '0:00'} / {clock(p.duration) || '0:00'}</span>
+    <span class="clock">{clock(app.shown) || '0:00'} / {clock(p.duration) || '0:00'}</span>
   </div>{/key}
   <div class="tools">
     {#if app.offers('lyrics')}<button class="word" aria-pressed={app.nowPlaying && app.panel === 'lyrics'} disabled={idle} onclick={() => show('lyrics')}>Lyrics</button>{/if}
@@ -73,6 +73,7 @@
   .back { left: 92px; top: 120px; width: 62px; height: 62px; } .on { left: 288px; top: 120px; width: 62px; height: 62px; }
   .ring:not(:disabled):hover { filter: brightness(1.15); } .ring:disabled { cursor: default; }
   .busy { animation: wait 700ms ease-in-out infinite alternate; } @keyframes wait { to { opacity: 0.6; } }
+  .star { transform-box: fill-box; transform-origin: 50% 50%; transition: scale 140ms; } .star.held { scale: 1.45; }
   .time { position: absolute; left: 318px; top: 52px; width: 452px; height: 92px; display: flex; align-items: center; pointer-events: auto; --slider-rest: transparent; --slider-fill: transparent; }
   .time :global(.slider) { height: 100%; }
   .song { position: absolute; left: 330px; top: 0; max-width: 400px; display: grid; grid-template-columns: minmax(0, auto) auto; align-items: baseline; column-gap: 16px; text-align: left; animation: drop 360ms cubic-bezier(0.22, 0.8, 0.2, 1); } @keyframes drop { from { opacity: 0; transform: translateY(calc(var(--far) * -0.5)); } }

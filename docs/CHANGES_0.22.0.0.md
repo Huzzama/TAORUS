@@ -38,4 +38,6 @@ Only the page of a record had been designed. Home, artists, the library and the 
 
 In a browser, with made-up music: every page looked at in 1536 x 900, 1000 x 640 and 720 x 1100, three of them in 2560 x 1440. Clicking and keys on the spine, full screen and back, a stand-in for a video. `npm run check`, 333 tests, and 84 changes of interface over 490 views in which the music went on.
 
+**On Linux, after the release:** the released AppImage was opened with real covers from YouTube Music, signed out. It showed one fault that no check before could show, because they all ran in Chrome: the name on the spine was unreadable. Linux and macOS draw with WebKit, which ignores `writing-mode` inside a `<button>`. In 0.22.0.1 the line is written level and then turned by 90 degrees, which every engine can do. Home, library, search, an artist, the large player and the full screen were then looked at in WebKitGTK with made-up music. The lesson: a new look is checked in both engines before it is released.
+
 **Not checked here:** real covers and signed-in accounts, long listening, and a graphics card. Pages with very bright photographs behind an artist's name should be looked at with real artists.

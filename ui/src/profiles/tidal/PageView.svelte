@@ -63,7 +63,7 @@
       {#if page.header}
         {const h = $derived(page.header!)}
         <div class={['hero', { pictured: !!more.now?.photo }]}>
-          {#if more.now}<ArtistBackdrop extras={more.now} />{/if}
+          {#if more.now}<ArtistBackdrop {more} />{/if}
           {#if app.backdrop(h) && !more.now?.photo}<Wash src={sized(app.backdrop(h), 640)} blur={36} tone="saturate(1.1)" />{/if}
           <div class="lead-in">
             <div class={['cover', { still: !!page.album?.video }]}><Artwork item={h} size={544} wide={!!page.album?.video} round={h.kind === 'artist'} /></div>

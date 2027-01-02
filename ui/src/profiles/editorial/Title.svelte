@@ -12,7 +12,7 @@
   let loaded = $state(0);
   $effect(() => {
     let gone = false;
-    void document.fonts.load(loud ? `900 extra-condensed 100px ${NAME}` : `500 100px ${FACE}`, text).then(() => { if (!gone) loaded++; }, () => {});
+    void document.fonts.load(loud ? `900 extra-condensed 100px ${NAME}` : `500 100px ${FACE}`, text).catch(() => {}).then(() => { if (!gone) loaded++; });
     return () => { gone = true; };
   });
   const name = $derived(loud ? { main: text.toLocaleUpperCase(), aside: '' } : parts(text));

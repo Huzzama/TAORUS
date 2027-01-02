@@ -8,6 +8,7 @@
   import type { Print } from './paint';
   import { scene } from '../lib/watch.svelte';
   import { keys } from './hands';
+  import { last, lately, type Shot } from './last';
   import { shelf } from './shelf.svelte';
   import type { Bounds, Theater } from './theater';
   // The album as an object, without a single button: `shelf` turns, opens and pages it, from wherever a
@@ -19,6 +20,10 @@
   bounds = () => { const b = on ? theater?.bounds() : null, r = b && canvas?.getBoundingClientRect(); return b && r ? { ...b, x: r.left + b.x, y: r.top + b.y } : null; };
   let box = $state<HTMLElement>(), canvas = $state<HTMLCanvasElement>();
   let theater = $state.raw<Theater | null>(null), life = $state(0), again: () => void = () => {};
+  // `drawn`: it can be seen. Until then there is the picture of the view before this one, or the flat cover, and never a hole.
+  let drawn = $state(false), ghost = $state.raw<(Shot & { k: number }) | null>(null);
+  const name = () => `${shelf.key} ${shelf.format}`, shoot = () => theater?.shoot(name()) ?? null;
+  const stays = (_: Element) => ({ duration: 200, css: () => '' });
   export function retry() { again(); }
 
   const pose = $derived(shelf.pose);
@@ -26,8 +31,9 @@
 
   onMount(() => {
     let gone = false;
-    const stop = () => { if (theater && scene.held === held) scene.held = null; theater?.dispose(); theater = null; on = false; };
+    const stop = () => { if (theater && scene.held === held) scene.held = null; if (theater) { const s = shoot(); if (s) { last.shot = s; setTimeout(() => { if (last.shot === s) last.shot = null; }, 1000); } } if (last.take === shoot) last.take = null; theater?.dispose(); theater = null; on = drawn = false; };
     const held = () => ({ ...theater!.held(), ...theater!.about(), format: shelf.format });
+    if (shelf.pose.out) ghost = (() => { const s = lately(name()); return s && { ...s, k: 1 }; })();
     let tries = 0, later = 0, calmed = 0;
     // A graphics driver can restart at any time, for example when another
     // program needs it. A lost canvas cannot be used again, so a new one comes.
@@ -35,7 +41,7 @@
       clearTimeout(calmed);
       stop();
       if (gone) return;
-      if (++tries > 4) { failed = true; return; }
+      if (++tries > 4) { failed = true; ghost = null; return; }
       later = setTimeout(start, 400 * tries);
     };
     async function start() {
@@ -47,7 +53,8 @@
         await tick();
         if (gone) return;
         first = true;
-        theater = new m.Theater(canvas!, look, restart);
+        theater = new m.Theater(canvas!, look, restart, () => { drawn = true; ghost = null; });
+        last.take = shoot;
         scene.held = held;
         failed = false;
         calmed = setTimeout(() => { tries = 0; }, 30_000);
@@ -55,7 +62,10 @@
     }
     again = () => { failed = false; tries = 0; void start(); };
     void start();
-    const size = new ResizeObserver(() => theater?.size(box!.clientWidth, box!.clientHeight));
+    let scaleFor: typeof import('./theater').scaleFor | null = null;
+    const place = () => { if (ghost && scaleFor && box!.clientHeight) ghost = { ...ghost, k: scaleFor(ghost.frame, box!.clientWidth, box!.clientHeight) / ghost.px }; };
+    void import('./theater').then((m) => { scaleFor = m.scaleFor; place(); });
+    const size = new ResizeObserver(() => { theater?.size(box!.clientWidth, box!.clientHeight); place(); });
     size.observe(box!);
     const seen = () => theater?.visible(!document.hidden);
     document.addEventListener('visibilitychange', seen);
@@ -160,8 +170,8 @@
 <!-- Everything a click does here is also a button below. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <div class="view" bind:this={box} data-media={on ? shelf.format : 'flat'} data-stage="artwork" role="group" aria-label="The album as an object. Left and right turn it, with Shift what is inside." tabindex={on ? 0 : -1} onkeydown={keys} onclick={click} onpointerdown={down} onpointerup={up} onpointercancel={up} onpointermove={move} onpointerleave={() => theater?.lean(0, 0)}>
-  {#key life}<canvas class={{ on, hand }} bind:this={canvas} aria-hidden="true"></canvas>{/key}
-  {#if !on}<div class="flat"><Artwork item={app.current} size={1200} /></div>{/if}
+  {#key life}<canvas class={{ on: on && drawn, hand }} bind:this={canvas} aria-hidden="true"></canvas>{/key}
+  {#if ghost}<div class="ghost" aria-hidden="true" out:stays style:width="{ghost.w * ghost.k}px" style:height="{ghost.h * ghost.k}px" {@attach (el) => { if (ghost) el.append(ghost.picture); }}></div>{:else if !(on && drawn)}<div class="flat" out:stays><Artwork item={app.current} size={1200} /></div>{/if}
 </div>
 
 <style>
@@ -170,6 +180,7 @@
   canvas { touch-action: pan-y; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 160ms ease-out; }
   canvas.on { opacity: 1; }
   .hand { cursor: pointer; }
+  .ghost { position: absolute; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; } .ghost > :global(canvas) { position: static; display: block; width: 100%; height: 100%; opacity: 1; }
   .flat { position: absolute; inset: 0; display: grid; place-content: center; }
   .flat :global(.art) { width: min(90cqw, 90cqh); }
 </style>

@@ -27,3 +27,9 @@ it('is left by scrolling, not by other keys or by a click on a line', () => {
   expect(s.left).toHaveBeenCalledTimes(3);
 });
 it('starts quickly and settles', () => { expect([ease(0), ease(1), ease(2)]).toEqual([0, 1, 1]); expect(ease(0.5)).toBeGreaterThan(0.9); });
+it('goes to the beginning when a timed song has no line yet, and stays where it is without times', () => {
+  const s = stage(), f = new Follow(s.pane, () => null, s.left, () => true);
+  s.pane.scrollTop = 900;
+  f.go(); expect(s.pane.scrollTop).toBe(900);
+  f.start = true; f.go(); expect(s.pane.scrollTop).toBe(0);
+});

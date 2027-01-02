@@ -20,7 +20,7 @@
   import Player from './Player.svelte';
   import Search from './Search.svelte';
   import type { Actor, Chrome } from './stage/chrome';
-  // Y2K Chrome: every page is a poster, and one piece of liquid metal rules it. This is the prototype.
+  // Y2K Chrome: every page is a poster, and one piece of liquid metal rules it.
   // The direction: docs/profiles/Y2K_CHROME_DESIGN_BRIEF.md.
   // From the back to the front: the page, a veil behind the player, the metal, and what is pressed.
   const at = $derived(app.route.view), c = $derived(look.now);

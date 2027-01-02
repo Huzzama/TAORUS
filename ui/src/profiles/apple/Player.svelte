@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { controls } from '../../lib/controls';
   import { app } from '../../lib/app.svelte';
   import { clock, sized } from '../../lib/format';
   import AlbumLink from '../../kit/AlbumLink.svelte';
@@ -16,7 +17,7 @@
   import { MEDIA } from './media';
   import Wash from '../../kit/Wash.svelte';
   // The whole window in the colours of the cover: the song at the left, its words or what follows at the right.
-  const p = $derived(app.playback);
+  const c = controls(app), p = $derived(app.playback);
   const idle = $derived(!app.current);
   let beside = $state(true);
   const words = $derived(app.panel === 'lyrics' && app.offers('lyrics'));
@@ -41,8 +42,8 @@
       {#if app.current && !p.advert}<span class="round"><SaveButton item={app.current} size={18} /></span><button class="round" aria-label="More for {app.current.title}" aria-haspopup="menu" onclick={(e) => app.openMenu(e, { item: app.current! })}><Icon name="more" size={18} /></button>{/if}
     </div>
     <div class="line" data-stage="progress">
-      <Slider label="Position" value={app.position} max={p.duration || 1} text="{clock(app.position)} of {clock(p.duration)}" disabled={idle || p.advert || !app.offers('seek')} onchange={(v) => app.seek(v)} />
-      <span>{clock(app.position) || '0:00'}</span>{#if p.preview}<span>Preview</span>{:else if p.quality}<span class="clip">{p.quality}</span>{/if}<span>{p.duration ? `-${clock(Math.max(0, p.duration - app.position))}` : '0:00'}</span>
+      <Slider {...c.position()} />
+      <span>{clock(app.shown) || '0:00'}</span>{#if p.preview}<span>Preview</span>{:else if p.quality}<span class="clip">{p.quality}</span>{/if}<span>{p.duration ? `-${clock(Math.max(0, p.duration - app.shown))}` : '0:00'}</span>
     </div>
     <div class="transport" data-stage="transport">
       {#if app.offers('shuffle')}<button class="mode" aria-label="Shuffle" aria-pressed={!!p.shuffle} disabled={idle} onclick={app.shuffle}><Icon name="shuffle" size={20} /></button>{/if}

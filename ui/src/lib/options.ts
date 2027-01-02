@@ -5,7 +5,7 @@ import type { OptionValue, ProfileOptions } from '../../../shared';
 
 interface Base<K extends string, V> { id: string; kind: K; label: string; detail?: string; /** The profile's own choice. */ value: V }
 export type ProfileOption =
-  | Base<'colour', string>
+  | (Base<'colour', string> & { /** Some to choose from. Any other is fine too. */ from?: string[] })
   | Base<'switch', boolean>
   | (Base<'choice', string> & { from: [value: string, label: string][] })
   | (Base<'range', number> & { min: number; max: number; step: number });

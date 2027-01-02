@@ -72,7 +72,21 @@ function listen() {
 
 const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
 const test = (name: string) => q(`[data-test="${name}"]`);
-const media = () => [...document.querySelectorAll<HTMLMediaElement>('video, audio')].find((m) => m.currentSrc || m.srcObject) ?? null;
+/**
+ * The player that is heard. TIDAL has two and uses them in turn: while one song ends, the other already holds the
+ * next one, which is the same song again when it repeats. The one that has finished keeps its source and stays at
+ * its last second, so the first one on the page is not always the right one.
+ */
+let heardLast: HTMLMediaElement | null = null;
+const plays = (m: HTMLMediaElement) => !m.paused && !m.ended;
+function media(): HTMLMediaElement | null {
+  const all = [...document.querySelectorAll<HTMLMediaElement>('video, audio')].filter((m) => (m.currentSrc || m.srcObject) && !(m.muted && m.loop));
+  const now = all.filter(plays), last = heardLast && all.includes(heardLast) ? heardLast : null;
+  // For a moment both may play. Then the one that started last counts.
+  const one = now.length ? (last && plays(last) ? last : now[0]) : (last ?? all[0] ?? null);
+  if (now.length) heardLast = one;
+  return one;
+}
 
 /** TIDAL sometimes asks whether a person is there. Only the person may answer. */
 /** While the page still loads, its guard's script says nothing yet. TIDAL's own page brings it along too. */
@@ -867,6 +881,7 @@ const adapter: Adapter & { answer: Adapter['handle'] } = {
 if (window.top === window && /^(listen\.)?tidal\.com$/.test(location.hostname)) {
   english();
   listen();
+  addEventListener('playing', (e) => { const m = e.target; if (m instanceof HTMLMediaElement && !(m.muted && m.loop)) heardLast = m; }, true);
   addEventListener('playing', applyVolume, true);
   start(adapter);
 }

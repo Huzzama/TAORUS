@@ -26,7 +26,28 @@ Status, 2026-12-31, version 0.16.0.0: stages 1 to 3 are built, with five service
 
 Editorial stays open beside it: its album page, readable titles and movement are built, the rest of its pages wait for review.
 
-Liquid Glass and Experimental come later, one at a time.
+### Experimental
+
+| Milestone | What | State |
+|---|---|---|
+| **1. Research and plan** | [Brief](profiles/EXPERIMENTAL_DESIGN_BRIEF.md), [references](profiles/EXPERIMENTAL_REFERENCE_ANALYSIS.md), [screens](profiles/EXPERIMENTAL_SCREEN_SPECIFICATION.md), [motion](profiles/EXPERIMENTAL_MOTION_SPECIFICATION.md), [physical media](profiles/EXPERIMENTAL_PHYSICAL_MEDIA_DESIGN.md), [plan](profiles/EXPERIMENTAL_IMPLEMENTATION_PLAN.md) | Written 2027-01-01 |
+| **2. Direction** | Review of the documents and [studies](profiles/experimental-studies/README.md) | Approved on 2027-01-01 |
+| **3. Prototype** | Signs, player plate, album page, full screen, measured | Built in 0.23.0.0, [explained here](CHANGES_0.23.0.0.md). Its review comes next |
+| **4. Build and check** | Other pages, printed things, options | Not started |
+
+Editorial, Y2K Chrome and Experimental are complete since 2027-01-01. All five music services are integrated.
+
+### Liquid Glass
+
+Built in 0.24.0.0. [Direction](profiles/LIQUID_GLASS.md).
+
+### Neumorphism
+
+Built in 0.25.0.0, complete since 2027-01-02. [Direction](profiles/NEUMORPHISM.md).
+
+### Material 3 with a twist
+
+Built in 0.26.0.0. [Direction](profiles/MATERIAL.md).
 
 ## Stage 0: Decide and de-risk
 

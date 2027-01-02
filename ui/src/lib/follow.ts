@@ -12,6 +12,8 @@ export const ease = (t: number) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 4;
 export class Follow {
   #frame = 0; #from = 0; #start = 0; #long = 0;
   #end: (() => void)[] = [];
+  /** Nothing is sung yet, so the place to be is the beginning. */
+  start = false;
   /** `line` finds the line that is sung now. `left` is told when somebody scrolls. */
   constructor(private pane: HTMLElement, private line: () => HTMLElement | null, left: () => void, private still: () => boolean) {
     const on = <K extends keyof HTMLElementEventMap>(k: K, f: (e: HTMLElementEventMap[K]) => void) => { pane.addEventListener(k, f, { passive: true }); this.#end.push(() => pane.removeEventListener(k, f)); };
@@ -25,7 +27,7 @@ export class Follow {
   /** Where the view has to be scrolled to, or null when nothing is sung. */
   #aim(): number | null {
     const l = this.line();
-    if (!l) return null;
+    if (!l) return this.start ? 0 : null;
     const a = l.getBoundingClientRect(), b = this.pane.getBoundingClientRect(), most = this.pane.scrollHeight - this.pane.clientHeight;
     return Math.max(0, Math.min(most, this.pane.scrollTop + a.top + a.height / 2 - b.top - this.pane.clientHeight * REST));
   }

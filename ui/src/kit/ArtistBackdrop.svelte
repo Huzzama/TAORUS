@@ -1,14 +1,16 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { app } from '../lib/app.svelte';
-  import { motion } from '../lib/artist.svelte';
-  import { sized, type Extras } from '../media/artist';
+  import { motion, type ArtistExtras } from '../lib/artist.svelte';
+  import Icon from './Icon.svelte';
   // A wide photograph behind an artist's name, and then the artist's own moving
   // picture: silent, and only while it can be seen. It is let go when the page is left.
-  /** `always`: it plays beside a song that has a video too, which stays hidden on these pages. */
-  let { extras, always = false }: { extras: Extras; always?: boolean } = $props();
+  /** `always`: it plays beside a song that has a video too, which stays hidden on these pages.
+   *  `whole`: this is the only picture of the page. So it takes the service's own one when there is no better, and `empty` when there is none at all. */
+  let { more, always = false, whole = false, empty }: { more: ArtistExtras; always?: boolean; whole?: boolean; empty?: Snippet } = $props();
 
-  let box = $state<HTMLElement>(), film = $state<HTMLVideoElement>(), loaded = $state(false), seen = $state(false), awake = $state(!document.hidden), file = $state<string | null>(null), plays = $state(false);
-  const width = Math.min(1920, Math.ceil((window.innerWidth * Math.min(2, window.devicePixelRatio)) / 320) * 320);
+  let box = $state<HTMLElement>(), film = $state<HTMLVideoElement>(), seen = $state(false), awake = $state(!document.hidden), got = $state.raw<{ list: string; file: string } | null>(null), plays = $state<string | null>(null);
+  const list = $derived(more.now?.motion ?? null), file = $derived(got && got.list === list ? got.file : null), still = $derived(whole ? more.still : (more.now?.photo?.url ?? null));
   // A music video, the large player or a hidden window need the computer more than this does.
   // It does not wait for the photograph: whichever comes first is shown.
   const wanted = $derived(seen && awake && !app.settings.reduceMotion && !app.nowPlaying && !app.fullscreen && (always || !app.video));
@@ -18,9 +20,10 @@
     return () => o.disconnect();
   });
   $effect(() => {
-    if (!wanted || file || !extras.motion) return;
+    const l = list;
+    if (!wanted || file || !l) return;
     let stale = false;
-    motion(extras.motion).then((f) => { if (!stale) file = f; }, () => {});
+    motion(l).then((f) => { if (stale) return; if (f) got = { list: l, file: f }; else more.lostFilm(); }, () => { if (!stale) more.lostFilm(); });
     return () => { stale = true; };
   });
   $effect(() => {
@@ -30,22 +33,26 @@
   });
   // Taking the address away frees the picture memory at once, not at some later time.
   $effect(() => { const v = film; return () => { if (v) { v.pause(); v.removeAttribute('src'); v.load(); } }; });
+  // A picture that is replaced stays until the better one lies over it, so there is never a hole between them.
+  const stays = (_: Element) => ({ duration: app.settings.reduceMotion ? 0 : 600 });
 </script>
 
 <svelte:document onvisibilitychange={() => (awake = !document.hidden)} />
 
-{#if extras.photo}
-  <div class={['backdrop', { loaded: loaded || plays }]} bind:this={box} aria-hidden="true">
-    <img src={sized(extras.photo.url, width, width / extras.photo.ratio)} alt="" referrerpolicy="no-referrer" decoding="async" onload={() => (loaded = true)} />
-    {#if file && !app.settings.reduceMotion}<video bind:this={film} class={{ plays }} src={file} muted loop playsinline disablepictureinpicture preload="auto" onplaying={() => (plays = true)} onerror={() => { file = null; }}></video>{/if}
+{#if whole || still || list}
+  <div class="backdrop" bind:this={box} aria-hidden="true">
+    {#if whole && more.none}<div class="empty">{#if empty}{@render empty()}{:else}<Icon name="person" size={160} />{/if}</div>{/if}
+    {#key still}{#if still}<img src={still} alt="" referrerpolicy="no-referrer" out:stays />{/if}{/key}
+    {#if file && !app.settings.reduceMotion}<video bind:this={film} class={{ plays: plays === file }} src={file} muted loop playsinline disablepictureinpicture preload="auto" onplaying={() => (plays = file)} onerror={(e) => { if (e.currentTarget.getAttribute('src')) more.lostFilm(); }}></video>{/if}
   </div>
 {/if}
 
 <style>
-  .backdrop { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 500ms; pointer-events: none; }
-  .loaded { opacity: 1; }
-  img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .backdrop, .empty { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center var(--photo-top, 20%); }
+  img { animation: come 500ms; } @keyframes come { from { opacity: 0; } }
   video { opacity: 0; transition: opacity 700ms; }
   .plays { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .backdrop { transition: none; } }
+  .empty { display: grid; place-items: center; animation: come 500ms; } .empty :global(svg) { opacity: 0.35; }
+  @media (prefers-reduced-motion: reduce) { img, .empty { animation: none; } }
 </style>

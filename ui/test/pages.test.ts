@@ -48,7 +48,7 @@ it('starts the page itself, or a song that can be played', () => {
 it('names the controls, and leaves out what the service has not', () => {
   const did: string[] = [], log = (n: string) => () => void did.push(n);
   const deck: Deck = {
-    playback: { shuffle: null, repeat: 'one', volume: 0.4, duration: 100, advert: false } as unknown as Deck['playback'], current: {}, playing: true, position: 30,
+    playback: { shuffle: null, repeat: 'one', volume: 0.4, duration: 100, advert: false } as unknown as Deck['playback'], current: {}, playing: true, position: 30, held: null,
     offers: (f) => f !== 'shuffle', toggle: log('toggle'), next: log('next'), previous: log('previous'), shuffle: log('shuffle'), repeat: log('repeat'), mute: log('mute'), seek: (s) => void did.push(`seek ${s}`), setVolume: (v) => void did.push(`volume ${v}`),
   };
   const c = controls(deck);
@@ -56,6 +56,8 @@ it('names the controls, and leaves out what the service has not', () => {
   expect(c.repeat()).toMatchObject({ 'aria-label': 'Repeat: one', 'aria-pressed': true, disabled: false });
   expect(c.play()['aria-label']).toBe('Pause');
   expect(c.position()).toMatchObject({ value: 30, max: 100, disabled: false, text: '0:30 of 1:40' });
+  // While the bar is held only the picture moves. The song moves once, at the end.
+  c.position().onhold(40); expect(deck.held).toBe(40); c.position().onhold(null); expect(deck.held).toBeNull();
   c.play().onclick(); c.position().onchange(5); c.volume().onchange(1);
   expect(did).toEqual(['toggle', 'seek 5', 'volume 1']);
   // The same object follows the state, so a profile makes it once.

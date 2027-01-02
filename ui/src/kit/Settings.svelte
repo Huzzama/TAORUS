@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { PreferenceGroup, ProviderId, Settings } from '../../../shared';
+  import type { PreferenceGroup, Settings } from '../../../shared';
   import { app } from '../lib/app.svelte';
   import { asError } from '../lib/backend';
   import type { Profile } from '../lib/profile.svelte';
@@ -10,11 +10,13 @@
   import { watch } from '../lib/watch.svelte';
   import Research from './Research.svelte';
   import ServiceCheck from './ServiceCheck.svelte';
+  import Options from './Options.svelte';
   import Themes from './Themes.svelte';
   import Toggle from './Toggle.svelte';
   // One set of settings for every profile. The profile decides how they are
   // laid out: `tabs` follows TIDAL's page, `rail` follows YouTube Music's dialog,
-  // `panel` follows Deezer's light account pages, `column` Spotify's plain rows, `glass` Apple Music's grey sheets.
+  // `panel` follows Deezer's light account pages, `column` Spotify's plain rows, `glass` Apple Music's grey sheets,
+  // `relief` is the one of Neumorphism: every group of switches is sunk into the surface.
   let { profile }: { profile: Profile } = $props();
   const layout = $derived(profile.settings);
 
@@ -53,7 +55,6 @@
   $effect(() => { if (app.menu) dialog?.showModal(); else dialog?.close(); });
   // The dialog closes first, so nothing covers the change of interface.
   async function leave(run: () => unknown) { app.menu = false; await run(); }
-  const TESTED: ProviderId[] = ['youtube-music', 'tidal'];
   const KEYS = [['Space', 'Play or pause'], ['Ctrl + arrows', 'Previous or next'], ['/ or Ctrl + K', 'Search'], ['Alt + arrows', 'Back or forward'], ['F', 'Full screen'], ['Escape', 'Close what is open']];
   let cleared = $state(false);
 </script>
@@ -68,9 +69,8 @@
       <h3>Music service</h3>
       <div class="card">
         {#each app.core.providers as p}
-          <label class="row"><span class="words"><span class="name">{p.info.name}</span><span class="detail">{TESTED.includes(p.info.id) ? '' : 'Still being tested. '}{p.account === 'signedIn' ? 'Signed in' : p.account === 'signedOut' ? 'Not signed in' : p.connection === 'closed' ? 'Not opened yet' : 'Checking'}</span></span><input type="radio" name="provider" checked={p.info.id === app.core.active} onchange={() => leave(() => app.selectProvider(p.info.id))} /></label>
+          <label class="row"><span class="words"><span class="name">{p.info.name}</span><span class="detail">{p.account === 'signedIn' ? 'Signed in' : p.account === 'signedOut' ? 'Not signed in' : p.connection === 'closed' ? 'Not opened yet' : 'Checking'}</span></span><input type="radio" name="provider" checked={p.info.id === app.core.active} onchange={() => leave(() => app.selectProvider(p.info.id))} /></label>
         {/each}
-        <Toggle label="Show services that are still being tested" detail="Deezer, Spotify and Apple Music are the newest. What is missing or unconfirmed is listed under About." on={app.settings.trialServices} onchange={(trialServices) => app.save({ trialServices })} />
       </div>
       <h3>Interface</h3>
       <div class="card">
@@ -103,6 +103,7 @@
       </div>
     {:else if section === 'appearance'}
       {#if profile.colours === 'theme'}<Themes {profile} />{/if}
+      {#if layout === 'material'}<h3>Colour</h3><div class="card pad"><Options /></div>{/if}
       <h3>Artist pages</h3>
       <div class="card">
         <Toggle label="Artist pictures and concerts from Apple Music" detail="Wide photographs, moving pictures, names in the artist's own lettering, and coming concerts, where they exist. TAORUS reads the artist's public page on Apple Music when you open an artist, without an account. Apple does not offer this to other programs and could stop it. Apple learns which artist it is, and MusicBrainz or Wikidata helps to find the right one." on={app.settings.artistPages} onchange={(artistPages) => app.save({ artistPages })} />
@@ -197,6 +198,16 @@
   .glass .nav button { flex: 1 0 auto; padding: 6px 12px; border-radius: 7px; font-size: 13.5px; }
   .glass .nav [aria-selected='true'] { background: color-mix(in srgb, var(--t-ink, #fff) 17%, transparent); }
   .glass h3 { font-size: 15px; }
+  /* Material 3: the sections are a list of pills at the left, and each group is a row of connected tiles. Its colours are the ones of the frame. */
+  .material { --set-font: 'Google Sans Flex Variable'; --card: transparent; --line: transparent; --on: var(--pri); --knob: var(--on-pri); --off: var(--c4); --knob-off: var(--outl); --pick: var(--pri); --ink: var(--on-sur); --soft: var(--on-var); --control: var(--sec-c); --control-hover: var(--pri-c); --chosen: var(--pri); --on-chosen: var(--on-pri); --hover: color-mix(in srgb, var(--on-sur) 8%, transparent); --opt-rest: var(--sec-c); --opt-on: var(--pri); --opt-on-ink: var(--on-pri); --opt-line: var(--outl); --opt-ground: var(--c0); --opt-soft: var(--on-var); width: min(1000px, calc(100vw - 32px)); height: min(780px, calc(100vh - 48px)); grid-template: auto minmax(0, 1fr) / 230px minmax(0, 1fr); border-radius: 36px; background: var(--c2); color: var(--on-sur); accent-color: var(--pri); }
+  .material::backdrop { background: color-mix(in srgb, var(--inv) 45%, transparent); } .material header { padding: 26px 30px 16px; } .material h2 { font-size: 38px; font-weight: 850; font-stretch: 140%; letter-spacing: -0.035em; line-height: 1; } .material h3 { font-size: 20px; font-weight: 780; font-stretch: 125%; letter-spacing: -0.02em; } .material .x { padding: 12px; border-radius: 50%; background: var(--c4); } .material .x:hover { background: var(--pri-c); color: var(--on-pri-c); }
+  .material .nav { flex-direction: column; gap: 4px; padding: 6px 12px 26px 18px; overflow: auto; scrollbar-width: none; } .material .nav button { flex: none; text-align: left; padding: 15px 20px; border-radius: 28px; font-weight: 620; color: var(--on-var); transition: background-color 200ms; } .material .nav button:hover { background: var(--hover); } .material .nav [aria-selected='true'] { background: var(--pri); color: var(--on-pri); }
+  .material .body { padding: 6px 30px 36px 12px; } .material .body :global(.card) { padding: 0; display: grid; gap: 3px; border-radius: 24px; overflow: hidden; } .material .body :global(.card.card > *) { padding: 13px 20px; margin: 0; border: 0; border-radius: 5px; background: var(--c0); } .material .body :global(.card.card.pad) { padding: 0; } .material :is(.plain, select, input[type='number'], kbd) { border-radius: 99px; } .material input[type='radio'] { width: 20px; height: 20px; }
+  .relief { --set-font: 'Onest Variable'; --up: -3px -3px 8px #fff, 4px 5px 11px #7d8cab9e; --in: inset 3px 4px 8px #66759a80, inset -3px -3px 7px #fff; --card: #dde1e9; --line: #222a3717; --on: #3a4658; --knob: #fff; --off: #c3c9d6; --knob-off: #fff; --pick: #222a37; --ink: #222a37; --soft: #4f596b; --control: #e4e7ee; --control-hover: #f0f2f6; --chosen: #d8dce6; --on-chosen: #222a37; --hover: #222a3712; color-scheme: light; color: var(--ink); width: min(980px, calc(100vw - 32px)); height: min(780px, calc(100vh - 48px)); border-radius: 36px; background: #e4e7ee; box-shadow: inset 2px 2px 2px #fff, 24px 34px 80px #1b243873; grid-template: auto minmax(0, 1fr) / 250px minmax(0, 1fr); }
+  .relief::backdrop { background: #3945608c; }
+  .relief header { padding: 30px 36px 18px; } .relief h2 { font: 750 26px/1.1 'Unbounded Variable', sans-serif; letter-spacing: -0.05em; } .relief h3 { font-size: 17px; } .relief .x { padding: 12px; margin: -6px; border-radius: 50%; box-shadow: var(--up); } .relief .x:hover { background: #f0f2f6; } .relief .x:active { box-shadow: var(--in); }
+  .relief .nav { flex-direction: column; gap: 10px; padding: 12px 14px 30px 30px; overflow: auto; scrollbar-width: none; } .relief .nav button { flex: none; text-align: left; padding: 13px 20px; border-radius: 99px; color: var(--soft); transition: box-shadow 200ms, color 200ms; } .relief .nav button:hover { color: var(--ink); } .relief .nav [aria-selected='true'] { color: var(--ink); background: #dde1e9; box-shadow: var(--in); }
+  .relief .body { padding: 12px 36px 40px 22px; } .relief .body :global(.card) { border-radius: 24px; padding: 6px 24px; box-shadow: var(--in); } .relief :is(.plain, .choice button, select, input[type='number'], kbd) { border-radius: 99px; box-shadow: var(--up); } .relief .choice { gap: 12px; } .relief :is(.plain:active, .choice [aria-pressed='true']) { box-shadow: var(--in); } .relief input[type='number'] { box-shadow: var(--in); }
   header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 24px 32px 8px; }
   h2 { font-size: 28px; font-weight: 750; letter-spacing: -0.02em; }
   .rail header { padding: 16px 20px; border-bottom: 1px solid var(--line); }
@@ -243,6 +254,8 @@
     .rail { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
     .rail .nav { flex-direction: row; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
     .rail .nav button { flex: none; padding: 13px 16px; }
+    .material { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } .material .nav { flex-direction: row; padding: 4px 20px 14px; } .material .body { padding: 10px 20px; }
+    .relief { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } .relief .nav { flex-direction: row; padding: 10px 20px 16px; } .relief .body { padding: 20px; }
     header { padding: 18px 20px 8px; } .tabs .nav { margin: 0 20px; } .body { padding: 20px; }
   }
 </style>

@@ -76,7 +76,7 @@ export function parseEntity(raw: Node): Item | null {
   }
   if (n.name) {
     return item({
-      id, kind: 'artist', title: n.name, subtitle: 'Artist', artwork: image(n.picture ?? n.selectedAlbumCoverFallback, '480x480'),
+      id, kind: 'artist', title: n.name, subtitle: 'Artist', artwork: image(n.picture, '480x480') ?? image(n.selectedAlbumCoverFallback), // A cover does not come in the size of a portrait.
       open: { path: `/artist/${id}` }, save: { type: 'artist' },
     });
   }

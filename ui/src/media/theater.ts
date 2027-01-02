@@ -1,5 +1,6 @@
 // The place where objects are shown: one camera, two lights, one drawing loop.
 // It draws only while something moves, and never touches playback.
+import type { Shot } from './last';
 import { AmbientLight, DirectionalLight, Group, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, type Intersection, type Mesh, type Texture } from 'three';
 import type { Item } from '../../../shared';
 import { Cassette } from './objects/cassette';
@@ -10,6 +11,8 @@ import type { Sheet, Spot } from './paint';
 import type { Format } from './release';
 
 /** Something flat in the view, in pixels from its upper left corner: its middle and its size. */
+/** Pixels for one unit of the scene in a view of this size, once the camera has arrived. */
+export const scaleFor = (f: { w: number; h: number }, w: number, h: number) => h / 2 / TAN / (Math.max(f.h / 2 / TAN, f.w / 2 / TAN / (w / h)) + 0.14);
 export interface Bounds { x: number; y: number; w: number; h: number; round: boolean }
 export interface Hit { act: string; play: Item | null }
 const FOV = 24, TAN = Math.tan((FOV * Math.PI) / 360);
@@ -40,7 +43,7 @@ export class Theater {
   now: Now = { playing: false, side: 0, at: 0, id: null, line: -1 };
   calm = false;
 
-  constructor(canvas: HTMLCanvasElement, private look: Look, private lost: () => void) {
+  constructor(canvas: HTMLCanvasElement, private look: Look, private lost: () => void, /** An object can be seen for the first time. */ private ready: () => void = () => {}) {
     this.#gl = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     this.#gl.setClearColor(0, 0);
     // Asking for errors makes the page wait for the graphics driver, which works on other cores.
@@ -82,7 +85,7 @@ export class Theater {
     this.#made = () => made;
     this.#gl.compileAsync(on.holder, this.#camera, this.#scene).then(done, done);
   }
-  #made = () => true;
+  #made = () => true; #first = false;
   reprint(content: Content) { this.#on?.prop.reprint(content, this.now); this.wake(); }
   mark(content: Content) { this.#on?.prop.mark(content, this.now); this.wake(); }
   hang(sheet: Sheet) { this.#on?.prop.hang?.(sheet); this.wake(); }
@@ -90,12 +93,33 @@ export class Theater {
 
   size(w: number, h: number) {
     if (w < 2 || h < 2) return;
+    const ratio = Math.min(this.#scale, 1700 / Math.max(w, h));
+    if (this.#size.w === w && this.#size.h === h && this.#gl.getPixelRatio() === ratio) return;
+    const on = this.#on, before = on && !on.wait ? this.#away(on.prop.frame(this.pose)) : 0;
     this.#size = { w, h };
-    this.#gl.setPixelRatio(Math.min(this.#scale, 1700 / Math.max(w, h)));
+    this.#gl.setPixelRatio(ratio);
     this.#gl.setSize(w, h, false);
     this.#camera.aspect = w / h;
     this.#camera.updateProjectionMatrix();
     this.wake();
+    if (!on || on.wait || !this.#placed) return;
+    // A new size empties the picture, and the next one would come a moment after the page is shown. So it is drawn here,
+    // and the camera goes along with the size instead of following it.
+    const v = this.#view.d, by = this.#away(on.prop.frame(this.pose)) - before;
+    v.value += by; v.target += by; this.#camera.position.z += by;
+    this.#gl.render(this.#scene, this.#camera);
+  }
+  /** How far the camera stands from an object so that all of it is seen. */
+  #away(f: { w: number; h: number }, aspect = this.#camera.aspect) { return (Math.max(f.h / 2 / TAN, f.w / 2 / TAN / aspect) + (this.pose.extra ? 0.6 : 0.14)) * (this.pose.out || this.pose.extra ? 1 : (this.look.air ?? 1)); }
+  /** What is seen now, for the view that comes next. */
+  shoot(key: string): Shot | null {
+    const on = this.#on, { w, h } = this.#size;
+    if (!on || on.wait || this.pose.extra || this.#gl.getContext().isContextLost()) return null;
+    this.#gl.render(this.#scene, this.#camera);
+    const from = this.#gl.domElement, picture = document.createElement('canvas'), f = on.prop.frame(this.pose);
+    picture.width = from.width; picture.height = from.height;
+    picture.getContext('2d')?.drawImage(from, 0, 0);
+    return { picture, key, w, h, px: h / 2 / TAN / this.#camera.position.z, frame: { w: f.w, h: f.h }, when: performance.now() };
   }
   /** Nothing is drawn while nobody can see it. */
   visible(on: boolean) { this.#seen = on; if (on) this.wake(); else { cancelAnimationFrame(this.#frame); this.#frame = 0; } }
@@ -118,6 +142,7 @@ export class Theater {
     this.#drawn = t; this.#last = t;
     if (this.#advance(dt)) this.#frame = requestAnimationFrame(this.#tick);
     this.#gl.render(this.#scene, this.#camera);
+    if (this.#first) { this.#first = false; this.ready(); }
     // A computer that cannot keep up gets fewer pixels instead of fewer pictures.
     this.#slow = gap > 40 && gap < 400 ? this.#slow + 1 : Math.max(0, this.#slow - 0.5);
     if (this.#slow > 24 && this.#scale > 0.7) { this.#scale = Math.max(0.7, this.#scale * 0.7); this.#slow = 0; this.size(this.#size.w, this.#size.h); }
@@ -129,16 +154,16 @@ export class Theater {
     if (on?.wait) {
       const next = on.wait.pop();
       if (next) this.#gl.initTexture(next);
-      else if (this.#made()) { on.wait = null; on.holder.visible = true; }
+      else if (this.#made()) { on.wait = null; on.holder.visible = true; this.#first = true; }
       moving = true;
     } else if (on) {
       const h = this.hold;
       moving = on.prop.step(dt, h ? { ...this.pose, [h.what]: this.pose[h.what] + h.by } : this.pose, this.now) || moving;
       moving = on.enter.step(dt, this.calm) || moving;
       on.holder.position.x = on.enter.value * (w * 0.5 + 1.3);
-      const f = on.prop.frame(this.pose), d = Math.max(f.h / 2 / TAN, f.w / 2 / TAN / this.#camera.aspect) + (this.pose.extra ? 0.6 : 0.14), air = this.pose.out || this.pose.extra ? 1 : (this.look.air ?? 1), v = this.#view;
-      v.x.target = f.x; v.y.target = f.y; v.d.target = d * air;
-      if (!this.#placed) { v.x.value = f.x; v.y.value = f.y; v.d.value = d * air; this.#placed = true; }
+      const f = on.prop.frame(this.pose), d = this.#away(f), v = this.#view;
+      v.x.target = f.x; v.y.target = f.y; v.d.target = d;
+      if (!this.#placed) { v.x.value = f.x; v.y.value = f.y; v.d.value = d; this.#placed = true; }
       moving = [v.x, v.y, v.d].map((s) => s.step(dt, this.calm)).some(Boolean) || moving;
       // A disc can be quicker than the camera. It is never cut off by the edge.
       const [left, right] = this.pose.extra ? [0, 0] : (on.prop.reach?.() ?? [0, 0]), far = (Math.max(right - v.x.value, v.x.value - left) * 1.03) / (TAN * this.#camera.aspect);

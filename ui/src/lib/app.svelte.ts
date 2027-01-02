@@ -27,6 +27,8 @@ export type MenuPlace = { item: Item; x: number; y: number; playlist?: Item | nu
 export type Dialog = { kind: 'addTo' | 'create'; item: Item | null } | { kind: 'edit' | 'delete'; item: Item };
 
 /** Until then a page is shown as it is. Until then again it is shown at once and renewed behind the scenes. */
+/** How long a service may still report the place from before a jump. */
+const SEEK_MS = 2500;
 const KEEP_MS = 5 * 60_000, STALE_MS = 3 * 24 * 60 * 60_000, MOST_PAGES = 40;
 /** The first page of each service is kept on this computer, so that a start does not begin with an empty window. */
 const homeOf = (p: ProviderId) => `taorus.home.${p}`;
@@ -51,6 +53,14 @@ class App {
   queue = $state.raw<Queue>({ items: [], index: null });
   /** Moves smoothly between the player's reports. */
   position = $state(0);
+  /** Where somebody holds the progress bar. The music goes on meanwhile, and the song only moves when they let go. */
+  held = $state<number | null>(null);
+  /** What a progress bar and a clock show. */
+  shown = $derived(this.held ?? this.position);
+  /** Where the music was sent. Reports from before it got there would throw the bar back for a moment. */
+  #sent: { to: number; from: number; id: string | null; when: number } | null = null;
+  /** Grows when the song that plays begins again, by repeating or by going back. Its id stays the same, so only this tells. */
+  round = $state(0);
 
   history = $state.raw<Route[]>([{ view: 'home' }]);
   at = $state(0);
@@ -165,13 +175,28 @@ class App {
   }
 
   #setPlayback(p: Playback) {
-    this.playback = p;
-    this.position = p.position;
+    const old = this.#late(p), again = !old && !!p.item && !p.advert && p.item.id === this.#heard && this.position - p.position > 5 && p.position < 4;
+    this.playback = old ? { ...p, position: this.position } : p;
+    if (!old) this.position = p.position;
     this.#heardAt = performance.now();
+    if (again) this.round++;
+    // Another song, or the same one from its beginning: what was held belongs to the one before.
+    if (again || p.item?.id !== this.#heard) this.held = null;
     if (this.pending && p.item && p.status === 'playing' && !p.advert) this.pending = null;
     if (p.item?.id !== this.#heard) { this.#heard = p.item?.id ?? null; void this.#unfold(p.item); }
     // A part of a video that had to be started first. The jump waits until there is something to jump in.
     if (this.#start && p.item?.id === this.#start.id && p.status === 'playing' && !p.advert && p.duration > this.#start.at) { const { at } = this.#start; this.#start = null; if (Math.abs(p.position - at) > 2) this.seek(at); }
+  }
+
+  /** A report about a place that the music has already been sent away from. After a while the service is believed, whatever it says. */
+  #late(p: Playback) {
+    const s = this.#sent;
+    if (!s) return false;
+    // Sent close to its end, a song that repeats may already have begun again.
+    const since = (performance.now() - s.when) / 1000, again = p.duration > 0 && s.to + since > p.duration - 1 && p.position < 4 && s.from > 8;
+    if (!again && since * 1000 < SEEK_MS && p.item?.id === s.id && Math.abs(p.position - s.to) > 2) return true;
+    this.#sent = null;
+    return false;
   }
 
   #heard: string | null = null;
@@ -379,7 +404,11 @@ class App {
   next = () => void this.#do({ op: 'next' });
   previous = () => void this.#do({ op: 'previous' });
   seek(seconds: number) {
+    const from = this.position;
     this.position = seconds;
+    this.playback = { ...this.playback, position: seconds };
+    this.#heardAt = performance.now();
+    this.#sent = { to: seconds, from, id: this.playback.item?.id ?? null, when: performance.now() };
     void this.#do({ op: 'seek', seconds });
   }
   setVolume(volume: number) {

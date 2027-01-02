@@ -1,5 +1,6 @@
 <script lang="ts">
   import { app } from '../lib/app.svelte';
+  import { controls } from '../lib/controls';
   import { clock, sized } from '../lib/format';
   import type { MediaStyle } from '../media/objects/common';
   import PhysicalMedia from '../media/PhysicalMedia.svelte';
@@ -17,7 +18,7 @@
     return { duration: still ? 150 : app.fullscreen ? 460 : 300, css: (t: number, u: number) => `opacity: ${1 - u ** 2}; transform: scale(${still ? 1 : 1 + 0.035 * u ** 3})` };
   };
   // The picture alone. The controls slide over its lower edge and leave again.
-  const p = $derived(app.playback);
+  const c = controls(app), p = $derived(app.playback);
   let bar = $state(0), inside = $state(false);
   const shown = $derived(app.awake || inside || !app.playing || !!p.error);
   $effect(() => { app.wake(); });
@@ -28,7 +29,7 @@
     {#if app.current?.artwork && app.settings.backdrop === 'blur'}<Wash src={sized(app.current.artwork, 320)} blur={70} tone="brightness(0.34)" />{/if}
     {#if app.settings.media.enabled && app.current}<div class="object"><PhysicalMedia look={{ ...media.look, rest: 'front' }} print={media.print} quiet={!shown} large /></div>{:else}<div class="cover"><Artwork item={app.current} size={1280} /></div>{/if}{/if}</div>
   <div class="bar" bind:clientHeight={bar} inert={!shown} onpointerenter={() => (inside = true)} onpointerleave={() => (inside = false)} onfocusin={() => app.wake()} role="group" aria-label="Controls">
-    <div class="line"><span>{clock(app.position) || '0:00'}</span><Slider label="Position" value={app.position} max={p.duration || 1} text="{clock(app.position)} of {clock(p.duration)}" disabled={p.advert} onchange={(v) => app.seek(v)} /><span>{clock(p.duration) || '0:00'}</span></div>
+    <div class="line"><span>{clock(app.shown) || '0:00'}</span><Slider {...c.position()} /><span>{clock(p.duration) || '0:00'}</span></div>
     <div class="row">
       <div class="names"><span class="clip name">{p.advert ? 'Ad' : (app.current?.title ?? 'Nothing playing')}</span><span class="clip by">{#if app.current && !p.advert}<Links item={app.current} />{/if}</span></div>
       <div class="keys">

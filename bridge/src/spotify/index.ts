@@ -441,7 +441,9 @@ const adapter: Adapter = {
     applyVolume();
     const s = state(), song = s?.item ? songItem(s.item) : null, advert = s?.item?.type === 'ad';
     const passed = s && !s.isPaused && !s.isBuffering ? (Date.now() - s.timestamp) * (s.speed || 1) : 0;
-    const length = Math.max(0, s?.duration ?? 0) / 1000, at = s ? Math.max(0, (s.positionAsOfTimestamp + passed) / 1000) : 0;
+    const length = Math.max(0, s?.duration ?? 0) / 1000, along = s ? Math.max(0, (s.positionAsOfTimestamp + passed) / 1000) : 0;
+    // Still playing after its end while it repeats: it has begun again, and the player has not said so yet.
+    const at = s?.repeat === 2 && passed && length && along > length ? along % length : along;
     return {
       status: !song ? 'idle' : s!.isPaused ? 'paused' : s!.isBuffering ? 'buffering' : 'playing',
       item: song, position: song ? Math.round(Math.min(at, length || at) * 10) / 10 : 0, duration: song ? Math.round(length * 10) / 10 || song.duration || 0 : 0,

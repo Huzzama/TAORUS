@@ -91,14 +91,14 @@
       {const artist = $derived(h?.kind === 'artist')}
       {const shown = $derived(parts(page))}
       {#if h && artist}
-        <header class={['star', { photo: !!page.banner }]}>
-          {#if page.banner}<img src={page.banner} alt="" referrerpolicy="no-referrer" />{:else}
+        <header class={['star', { photo: !!more.banner }]}>
+          {#if more.banner}<img src={more.banner} alt="" referrerpolicy="no-referrer" />{:else}
             {const face = $derived(more.now?.face ? sized(more.now.face, 800, 800, 'cc') : h.artwork)}
             {#if face}<div class={['haze', { away: !!more.now?.photo }]} aria-hidden="true"><Wash src={more.now?.face ? sized(more.now.face, 120, 120, 'cc') : face} blur={48} tone="saturate(1.25)" /></div>{/if}
             <div class={['face', { away: !!more.now?.photo }]}><Artwork item={more.now?.face ? { ...h, artwork: face } : h} size={800} round /></div>
           {/if}
-          {#if more.now}<ArtistBackdrop extras={more.now} />{/if}
-          <ArtistName extras={more.now} pictured={!!page.banner}><h1>{h.title}</h1></ArtistName>
+          {#if more.now}<ArtistBackdrop {more} />{/if}
+          <ArtistName extras={more.now} pictured={!!more.banner}><h1>{h.title}</h1></ArtistName>
           <div class="keys">
             {#if page.description}<button class="disc" aria-label="About {h.title}" aria-expanded={long} onclick={() => { long = !long; if (long) requestAnimationFrame(() => document.getElementById('am-about')?.scrollIntoView({ block: 'center', behavior: app.settings.reduceMotion ? 'auto' : 'smooth' })); }}><Icon name="info" size={20} /></button>{/if}
             {#if h.play}<button class="disc large" aria-label={playsHere(page) ? 'Pause' : `Play ${h.title}`} onclick={() => (playsHere(page) ? app.toggle() : app.play(h))}><Icon name={playsHere(page) ? 'pause' : 'play'} size={28} /></button>{/if}

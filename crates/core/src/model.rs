@@ -17,8 +17,8 @@ pub enum ProviderId {
 impl ProviderId {
     /// Every service TAORUS knows.
     pub const ALL: [ProviderId; 5] = [ProviderId::YoutubeMusic, ProviderId::Tidal, ProviderId::Deezer, ProviderId::Spotify, ProviderId::AppleMusic];
-    /// The services a listener can choose. The others are still being built.
-    pub const OFFERED: [ProviderId; 2] = [ProviderId::YoutubeMusic, ProviderId::Tidal];
+    /// The services a listener can choose. A new one stays out of here while it is being built.
+    pub const OFFERED: [ProviderId; 5] = ProviderId::ALL;
 
     pub fn as_str(self) -> &'static str {
         match self {

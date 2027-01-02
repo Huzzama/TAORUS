@@ -61,7 +61,7 @@
         {#if page.header}
           {const h = $derived(page.header!)}
           <div class={['head', { artist: h.kind === 'artist', pictured: !!more.now?.photo }]}>
-            {#if more.now}<ArtistBackdrop extras={more.now} />{/if}
+            {#if more.now}<ArtistBackdrop {more} />{/if}
             <div class={['cover', { still: !!page.album?.video }]}><Artwork item={h} size={544} wide={!!page.album?.video} round={h.kind === 'artist'} /></div>
             <div class="about">
               <ArtistName extras={more.now}><h1>{h.title}</h1></ArtistName>

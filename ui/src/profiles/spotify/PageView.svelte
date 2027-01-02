@@ -88,12 +88,13 @@
       {/if}
 
       {#if h}
-        <div class={['head', h.kind, { banner: !!page.banner }]} style:background-image={page.banner ? `url("${page.banner.replace(/["\\\n]/g, encodeURIComponent)}")` : undefined}>
-          {#if more.now}<ArtistBackdrop extras={more.now} />{/if}
-          {#if !page.banner}<div class={['pic', { still: !!page.album?.video }]}><Artwork item={h} size={640} wide={!!page.album?.video} round={h.kind === 'artist'} /></div>{/if}
+        {const banner = $derived(h.kind === 'artist' ? more.banner : page.banner)}
+        <div class={['head', h.kind, { banner: !!banner }]} style:background-image={banner ? `url("${banner.replace(/["\\\n]/g, encodeURIComponent)}")` : undefined}>
+          {#if more.now}<ArtistBackdrop {more} />{/if}
+          {#if !banner}<div class={['pic', { still: !!page.album?.video }]}><Artwork item={h} size={640} wide={!!page.album?.video} round={h.kind === 'artist'} /></div>{/if}
           <div class="about">
             {#if h.kind !== 'artist'}<span>{kind(h, page)}</span>{/if}
-            <ArtistName extras={more.now} pictured={!!page.banner}><h1 class={{ longer: h.title.length > 18, longest: h.title.length > 34 }}>{h.title}</h1></ArtistName>
+            <ArtistName extras={more.now} pictured={!!banner}><h1 class={{ longer: h.title.length > 18, longest: h.title.length > 34 }}>{h.title}</h1></ArtistName>
             {#if page.description && h.kind !== 'artist'}<p class="two soft">{page.description}</p>{/if}
             <p class="facts">{#if h.kind !== 'artist' && (h.artists.length || h.subtitle)}<b><Links item={h} /></b>{/if}{#each page.facts.filter((f) => f !== kind(h, page) && !legal(f)).slice(0, h.kind === 'artist' ? 1 : 3) as f}<span>{f}</span>{/each}</p>
           </div>

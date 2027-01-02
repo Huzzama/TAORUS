@@ -2,8 +2,9 @@
   import '@fontsource-variable/inter';
   import { setContext } from 'svelte';
   import type { Item, LibrarySection } from '../../../../shared';
+  import { controls } from '../../lib/controls';
   import { app } from '../../lib/app.svelte';
-  import { clock } from '../../lib/format';
+  
   import { Tone } from '../../lib/tone.svelte';
   import AlbumLink from '../../kit/AlbumLink.svelte';
   import Artwork from '../../kit/Artwork.svelte';
@@ -41,7 +42,7 @@
   const turn = (to: 'lyrics' | 'queue') => { side = side === to ? '' : to; };
   $effect(() => { void app.route; places = false; });
 
-  const p = $derived(app.playback);
+  const c = controls(app), p = $derived(app.playback);
   const idle = $derived(!app.current);
   const large = () => { app.panel = app.offers('lyrics') ? 'lyrics' : 'queue'; app.nowPlaying = true; };
 </script>
@@ -99,7 +100,7 @@
       </div>
       {#if p.preview}<span class="sample" title="This account gets short samples">Preview</span>{/if}
       {#if app.current && !p.advert}<button class="more" aria-label="More for {app.current.title}" aria-haspopup="menu" onclick={(e) => app.openMenu(e, { item: app.current! })}><Icon name="more" size={18} /></button>{/if}
-      <div class="line" data-stage="progress"><Slider label="Position" value={app.position} max={p.duration || 1} text="{clock(app.position)} of {clock(p.duration)}" disabled={idle || p.advert || !app.offers('seek')} onchange={(v) => app.seek(v)} /></div>
+      <div class="line" data-stage="progress"><Slider {...c.position()} /></div>
     </div>
     <div class="tools">
       <span class="quality-spot"><QualityPicker icon /></span>

@@ -108,7 +108,7 @@
       <div class="page">
         {#if h}
           <div class={['head', { artist: h.kind === 'artist', onpicture: !!more.now?.photo, pictured: !!more.now?.photo }]}>
-            {#if more.now}<ArtistBackdrop extras={more.now} />{/if}
+            {#if more.now}<ArtistBackdrop {more} />{/if}
             <div class={['cover', { still: !!page.album?.video }]}><Artwork item={h} size={1000} wide={!!page.album?.video} round={h.kind === 'artist'} /></div>
             <div class="about">
               {#if h.explicit}<span class="tag">Explicit</span>{/if}

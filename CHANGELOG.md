@@ -2,6 +2,75 @@
 
 Versions are `MAJOR.MINOR.PATCH.BUILD`. The rules are in the [README](README.md#versions). Versions before 0.3.1.0 had three numbers.
 
+## 0.26.1.0
+
+**Why this number:** corrections only, from looking at 0.26.0.0 on a real graphics card.
+
+- Material 3 with a twist: the handles in the player no longer have a dark frame, names keep clear of the slanted stripes and of the arrow on Home, and narrow letters no longer touch.
+
+## 0.26.0.0
+
+**Why this number:** a new interface. [What changed and why](docs/CHANGES_0.26.0.0.md).
+
+- Material 3 with a twist, the sixth interface of our own: Google's colour roles, shapes and springs, pasted up like a poster.
+- The player is a column at the right in the colours of the song. Its progress line is a wave that travels while there is music.
+- Light, dark or the system's choice, eight accents and any other colour, and a frame that can follow the music.
+
+## 0.25.1.0
+
+**Why this number:** corrections only. [What changed and why](docs/CHANGES_0.25.1.0.md).
+
+- The record no longer blinks when the full screen opens or closes, or when its bar comes and goes. In every interface.
+- Neumorphism shows names with more than one word. They were missing in the built app.
+- Neumorphism: the name of the song fills without visible steps, and the grown threads cover the whole artist page.
+
+## 0.25.0.0
+
+**Why this number:** a new interface. [What changed and why](docs/CHANGES_0.25.0.0.md).
+
+- Neumorphism, the fifth interface of our own: one piece of porcelain under one lamp, with the light of each cover below it.
+- Names are carved. In the large player and the full screen, the part of the song that has played stands up.
+- The volume is a knob that turns.
+
+## 0.24.1.0
+
+**Why this number:** corrections only. [What changed and why](docs/CHANGES_0.24.1.0.md).
+
+- Liquid Glass keeps its drops in the full screen, and on the way back.
+- When a song repeats, the bar, the time and the words begin again with it.
+- An artist whose picture or film does not load gets the picture of the active service, and never an empty space.
+
+## 0.24.0.0
+
+**Why this number:** a new interface, and progress bars that work differently. [What changed and why](docs/CHANGES_0.24.0.0.md).
+
+- Liquid Glass, the fourth interface of our own.
+- Every progress bar follows the pointer at once and shows the time you are about to choose. Escape cancels.
+- After a jump the bar no longer springs back for a moment.
+- Y2K Chrome and Experimental are complete and no longer called prototypes.
+- All five music services are integrated and offered to everyone.
+
+## 0.23.0.1
+
+**Why this number:** a correction of one size.
+
+- Experimental: in a wide window the name of the song in the large player was set flat, as it is meant for small windows only. It has its two lines again.
+
+## 0.23.0.0
+
+**Why this number:** a third visual profile of our own can be chosen. Nothing existing changes, so it is a feature and not a new generation.
+
+- **Experimental (prototype)**, in Settings under Appearance. Every record gets its own sign, and the signs build the interface. [What was built and how it was checked](docs/CHANGES_0.23.0.0.md).
+- Two new typefaces, Big Shoulders and Geist Mono, both with the SIL Open Font License. They are only loaded with this profile.
+- For developers: `?many` in the browser preview fills the library with 500 entries.
+
+## 0.22.0.1
+
+2027-01-01. **Why this number:** build. What the released 0.22.0.0 showed on Linux.
+
+- Editorial on Linux and macOS: the name of the song on the spine was broken. WebKit does not write downwards inside a button, so the line is now set level and turned as a whole.
+- Editorial: facts and buttons on an artist's photograph stand on the colour of the page, so they can be read on any picture.
+
 ## 0.22.0.0
 
 2027-01-01. **Why this number:** minor. The Editorial interface is designed again. [What changed and why](docs/CHANGES_0.22.0.0.md).

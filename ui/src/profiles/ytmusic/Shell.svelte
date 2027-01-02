@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { controls } from '../../lib/controls';
   import { app } from '../../lib/app.svelte';
   import { clock } from '../../lib/format';
   import AlbumLink from '../../kit/AlbumLink.svelte';
@@ -21,7 +22,7 @@
     ...(app.offers('explore') ? [{ view: 'explore', label: 'Explore', icon: 'explore' } as const] : []),
     { view: 'library', label: 'Library', icon: 'library' },
   ]);
-  const p = $derived(app.playback);
+  const c = controls(app), p = $derived(app.playback);
   const idle = $derived(!app.current);
 </script>
 
@@ -58,7 +59,7 @@
 
   <footer class={{ full: app.nowPlaying }} aria-label="Player">
     <div class="line" data-stage="progress">
-      <Slider label="Position" value={app.position} max={p.duration || 1} text="{clock(app.position)} of {clock(p.duration)}" disabled={idle || p.advert || !app.offers('seek')} onchange={(v) => app.seek(v)} />
+      <Slider {...c.position()} />
     </div>
     <div class="track">
       <button class="cover" tabindex="-1" aria-hidden="true" onclick={() => (app.nowPlaying = !app.nowPlaying)}><Artwork item={app.current} size={120} stage={!app.nowPlaying} /></button>
@@ -75,7 +76,7 @@
       {#if app.offers('repeat')}<button class="mode" aria-label="Repeat: {p.repeat ?? 'off'}" aria-pressed={!!p.repeat && p.repeat !== 'off'} disabled={idle} onclick={() => app.repeat()}><Icon name={p.repeat === 'one' ? 'repeatOne' : 'repeat'} size={24} /></button>{/if}
     </div>
     <div class="side">
-      <span class="time clock">{clock(app.position) || '0:00'} / {clock(p.duration) || '0:00'}</span>
+      <span class="time clock">{clock(app.shown) || '0:00'} / {clock(p.duration) || '0:00'}</span>
       {#if p.preview}<span class="sample" title="This account gets 30-second samples">Preview</span>{:else}<QualityPicker />{/if}
       {#if app.current && !p.advert}
         <span class="keep"><SaveButton item={app.current} size={22} /></span>

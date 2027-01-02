@@ -8,7 +8,7 @@ import { clock } from './format';
 
 /** The part of the app's state that the controls need. */
 export interface Deck {
-  playback: Playback; current: unknown; playing: boolean; position: number;
+  playback: Playback; current: unknown; playing: boolean; position: number; held: number | null;
   offers(feature: Feature): boolean;
   toggle(): void; next(): void; previous(): void; shuffle(): void; repeat(): void; mute(): void;
   seek(seconds: number): void; setVolume(volume: number): void;
@@ -30,7 +30,7 @@ export function controls(a: Deck) {
     },
     mute: () => ({ 'aria-label': a.playback.volume > 0 ? 'Mute' : 'Unmute', onclick: () => a.mute() }),
     /** An advertisement belongs to the service, so nobody moves within it. */
-    position: () => ({ label: 'Position', value: a.position, max: a.playback.duration || 1, text: `${clock(a.position)} of ${clock(a.playback.duration)}`, disabled: idle() || a.playback.advert || !a.offers('seek'), onchange: (v: number) => a.seek(v) }),
+    position: () => ({ label: 'Position', value: a.position, max: a.playback.duration || 1, text: `${clock(a.position)} of ${clock(a.playback.duration)}`, disabled: idle() || a.playback.advert || !a.offers('seek'), onhold: (v: number | null) => { a.held = v; }, tip: clock, onchange: (v: number) => a.seek(v) }),
     volume: () => ({ label: 'Volume', value: a.playback.volume, max: 1, live: true, text: `${Math.round(a.playback.volume * 100)}%`, onchange: (v: number) => a.setVolume(v) }),
     playIcon: () => (a.playing ? 'pause' : 'play') as 'pause' | 'play',
     repeatIcon: () => (a.playback.repeat === 'one' ? 'repeatOne' : 'repeat') as 'repeatOne' | 'repeat',

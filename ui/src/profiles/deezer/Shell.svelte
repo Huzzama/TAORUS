@@ -2,6 +2,7 @@
   import '@fontsource-variable/archivo/wdth.css';
   import '@fontsource-variable/inter';
   import type { LibrarySection } from '../../../../shared';
+  import { controls } from '../../lib/controls';
   import { app, type Panel } from '../../lib/app.svelte';
   import { clock } from '../../lib/format';
   import Artwork from '../../kit/Artwork.svelte';
@@ -22,7 +23,7 @@
   const ORDER: LibrarySection[] = ['tracks', 'playlists', 'albums', 'artists', 'mixes', 'recent', 'videos'];
   const places = $derived<{ view: 'home' | 'explore'; label: string; icon: IconName }[]>([{ view: 'home', label: 'Home', icon: 'home' }, ...(app.offers('explore') ? [{ view: 'explore', label: 'Explore', icon: 'explore' } as const] : [])]);
   const kept = $derived(app.offers('library') ? ORDER.filter((s) => app.provider.info.library.includes(s)) : []);
-  const p = $derived(app.playback);
+  const c = controls(app), p = $derived(app.playback);
   const idle = $derived(!app.current);
 
   const FOLD = 'taorus.deezer.folded';
@@ -93,8 +94,8 @@
         {#if app.offers('repeat')}<button class="mode" aria-label="Repeat: {p.repeat ?? 'off'}" aria-pressed={!!p.repeat && p.repeat !== 'off'} disabled={idle} onclick={() => app.repeat()}><Icon name={p.repeat === 'one' ? 'repeatOne' : 'repeat'} size={20} /></button>{/if}
       </div>
       <div class="line" data-stage="progress">
-        <span class="time">{clock(app.position) || '0:00'}</span>
-        <Slider label="Position" value={app.position} max={p.duration || 1} text="{clock(app.position)} of {clock(p.duration)}" disabled={idle || p.advert || !app.offers('seek')} onchange={(v) => app.seek(v)} />
+        <span class="time">{clock(app.shown) || '0:00'}</span>
+        <Slider {...c.position()} />
         <span class="time">{clock(p.duration) || '0:00'}</span>
       </div>
     </div>

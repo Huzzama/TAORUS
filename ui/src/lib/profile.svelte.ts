@@ -17,7 +17,7 @@ export interface Profile extends Optioned {
   load: () => Promise<{ default: Component }>;
   motion: Motion;
   /** How the shared settings are laid out. */
-  settings: 'tabs' | 'rail' | 'panel' | 'column' | 'glass';
+  settings: 'tabs' | 'rail' | 'panel' | 'column' | 'glass' | 'relief' | 'material';
   /** How records, discs and cassettes look here. */
   media: MediaStyle;
   /** For its small picture: page, side bar, tile, words, accent. */

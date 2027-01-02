@@ -161,3 +161,11 @@ describe('a moving picture', () => {
     expect(await motionFile('https://mvod.itunes.apple.com/a/l.m3u8', async () => '#EXTM3U')).toBeNull();
   });
 });
+describe('the pictures of the service', () => {
+  it('come best first, each once, and only from the service itself', async () => {
+    const { portraits } = await import('../src/lib/artist.svelte');
+    const own = 'https://resources.tidal.com/images/a/480x480.jpg', head = { artwork: own } as never;
+    expect(portraits(head, { banner: 'https://i.scdn.co/wide' } as never, head)).toEqual(['https://i.scdn.co/wide', own.replace('480x480', '750x750'), own]);
+    expect(portraits({ artwork: null } as never, null, null)).toEqual([]);
+  });
+});

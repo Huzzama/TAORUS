@@ -433,19 +433,11 @@ mod tests {
     }
 
     #[test]
-    fn a_service_that_is_still_being_built_is_not_offered() {
-        let saved = Settings { provider: ProviderId::Deezer, ..Settings::default() };
-        let s = Session::new(saved.clone(), None);
-        assert_eq!((s.active(), s.offers(ProviderId::Deezer), s.view().providers.len()), (YT, false, 2));
-        let s = Session::new(saved, Some(ProviderId::Deezer));
-        assert_eq!((s.active(), s.view().providers.len()), (ProviderId::Deezer, 3));
-        assert_eq!(Session::new(Settings::default(), Some(YT)).view().providers.len(), 2);
-        let mut s = Session::new(Settings { trial_services: true, ..Settings::default() }, None);
-        assert_eq!(s.view().providers.len(), ProviderId::ALL.len());
-        // Switching it off never takes away the service that is in use.
-        s.activate(ProviderId::Spotify, 0);
-        s.set_settings(Settings { provider: ProviderId::Spotify, ..Settings::default() });
-        assert_eq!((s.active(), s.view().providers.len()), (ProviderId::Spotify, 3));
+    fn every_integrated_service_is_offered() {
+        for id in ProviderId::ALL {
+            let s = Session::new(Settings { provider: id, ..Settings::default() }, None);
+            assert_eq!((s.active(), s.offers(id), s.view().providers.len()), (id, true, 5));
+        }
     }
 
     #[test]

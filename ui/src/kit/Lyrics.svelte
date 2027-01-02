@@ -44,7 +44,10 @@
     follow = f;
     return () => { size.disconnect(); f.dispose(); follow = null; };
   });
-  $effect(() => { void now; if (follow && untrack(() => following)) follow.go(); });
+  $effect(() => { const before = now < 0 && timed; if (!follow) return; follow.start = before; if (untrack(() => following)) follow.go(); });
+  // The song began again. Its words do too, also for somebody who had scrolled away, and also without times.
+  let heard = app.round;
+  $effect(() => { if (app.round === heard) return; heard = app.round; untrack(() => { following = true; if (follow) { follow.start = true; follow.go(); } }); });
   const back = () => { following = true; follow?.go(); };
 
   // Words light up by the times the service gives for each of them. The view that opened knows the exact

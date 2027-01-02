@@ -1,18 +1,35 @@
 # Implementation status
 
-Version 0.22.0.0, updated 2027-01-01. This is the record of what exists and what has been seen working. Anything not listed as working is not claimed.
+Version 0.26.1.0, updated 2027-01-01. This is the record of what exists and what has been seen working. Anything not listed as working is not claimed.
 
 ## Where each service stands
 
 | Service | Interface | Reading | Playing | Library | Stage |
 |---|---|---|---|---|---|
-| YouTube Music | Built | Works | Works, used by the owner on Windows | Works | Manually tested on Windows and Linux |
-| TIDAL | Built | Works | Works | Works | Parts used by the owner, sound quality change corrected in 0.14.1.0, not confirmed with an account |
-| Deezer | Built | Works | Works | Works | Main functions used by the owner on Windows |
-| Spotify | Built | Works | Works | Works | Main functions used by the owner on Windows |
-| Apple Music | Built | Works | Works | Works | Main functions used by the owner on Windows |
+| YouTube Music | Built | Works | Works | Works | **Integrated** |
+| TIDAL | Built | Works | Works | Works | **Integrated** |
+| Deezer | Built | Works | Works | Works | **Integrated** |
+| Spotify | Built | Works | Works | Works | **Integrated** |
+| Apple Music | Built | Works | Works | Works | **Integrated** |
+
+The owner marked all five as integrated on 2027-01-01, and tests the whole application personally from here on. What a service does not offer is in [PROVIDER_CAPABILITIES.md](PROVIDER_CAPABILITIES.md).
 
 On 2026-12-30 the owner signed in to all five services and found their main functions working. Which details were tried was not listed, so the older sections below keep what was known when they were written.
+
+## Visual profiles
+
+The five Defaults, Editorial, Y2K Chrome and Experimental are **complete** and stay available, as decided by the owner on 2027-01-01. Liquid Glass and Neumorphism are complete since 2027-01-02. Material 3 with a twist is built in a first complete version (0.26.0.0) and waits for the owner's review. [What was checked](CHANGES_0.26.0.0.md).
+
+## 0.23, Experimental
+
+| What | State |
+|---|---|
+| Signs, colours, player plate, album, library wall, full screen | Looked at with made-up music, in Chrome and partly in WebKitGTK |
+| Home, artist, search, lyrics | First versions, looked at with made-up music |
+| With a real account, on Windows or on a Linux computer | Not seen yet |
+| Signs on packaging, more options | Not started |
+
+[What was built](CHANGES_0.23.0.0.md).
 
 ## 0.21, less memory
 

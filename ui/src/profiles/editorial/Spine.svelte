@@ -13,9 +13,12 @@
   // does, and it fills from the top while the song plays. `flat`: in a narrow window, and under a film, it lies at the foot.
   let { flat, wide, tall, quiet = false }: { flat: boolean; wide: number; tall: number; quiet?: boolean } = $props();
   const c = controls(app), idle = $derived(c.idle()), p = $derived(app.playback), ink = $derived(look.player);
-  const part = $derived(p.duration ? Math.min(1, app.position / p.duration) : 0);
+  const part = $derived(p.duration ? Math.min(1, app.shown / p.duration) : 0);
   /** In a very small window the smaller signs make room for the name of the song. */
   const small = $derived(flat ? wide >= 980 : tall >= 620);
+  /** How much room the name has along the spine. It is set as a level line and turned as a whole, because WebKit, which
+   *  is Linux and macOS, does not write downwards inside a button. */
+  let long = $state(0);
   function show(panel: Panel) {
     if (app.nowPlaying && !app.fullscreen && app.panel === panel) return void (app.nowPlaying = false);
     app.panel = panel; app.nowPlaying = true;
@@ -29,13 +32,13 @@
   <i class="played"></i>
   {#key app.current?.id}
     <button class="cover" aria-label={app.nowPlaying ? 'Close the large player' : 'Open the large player'} disabled={idle} onclick={open}><Artwork item={app.current} size={320} /></button>
-    <div class="song" data-stage="title">
+    <div class="song" data-stage="title" bind:clientHeight={long}><div class="set" style:width={flat ? null : `${long}px`}>
       <button class="name clip" dir="auto" disabled={idle} onclick={open}>{p.advert ? 'Ad' : (app.current?.title ?? 'Nothing playing')}</button>
       <span class="by clip">{#if p.advert}Your music continues after this{:else if p.error}{p.error}{:else if app.current}<Links item={app.current} />{:else}Choose something to start{/if}</span>
-    </div>
+    </div></div>
   {/key}
   <div class="line" data-stage="progress"><Slider {...c.position()} down={!flat} /></div>
-  <div class="time"><span>{clock(app.position) || '0:00'}</span><span class="all">{clock(p.duration) || '0:00'}</span></div>
+  <div class="time"><span>{clock(app.shown) || '0:00'}</span><span class="all">{clock(p.duration) || '0:00'}</span></div>
   <div class="keys" data-stage="transport">
     <button {...c.previous()}><Icon name="previous" size={22} /></button>
     <button class={['play', { busy: app.busy }]} {...c.play()}><Icon name={c.playIcon()} size={34} /></button>
@@ -67,10 +70,11 @@
   footer > :not(.played) { position: relative; }
   button:disabled { opacity: 0.45; } button:not(:disabled):hover { background: var(--hover); }
   .cover { flex: none; display: block; width: 100%; padding: 0; animation: drop 420ms cubic-bezier(0.16, 1, 0.3, 1); } .cover:disabled { opacity: 1; } .cover:focus-visible { outline-offset: -4px; }
-  .song { flex: 1; min-height: 0; align-self: stretch; margin: 16px 22px 10px 8px; writing-mode: vertical-rl; display: flex; flex-direction: column; justify-content: center; animation: drop 480ms 40ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .song { flex: 1; min-height: 0; align-self: stretch; margin: 16px 24px 10px 6px; animation: drop 480ms 40ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .set { position: absolute; left: 100%; top: 0; transform: rotate(90deg); transform-origin: 0 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
   @keyframes drop { from { opacity: 0; transform: translateY(calc(var(--far) * -1.5)); } }
-  .name { align-self: flex-start; max-height: 100%; font: 640 calc(var(--spine) * 0.34)/1.16 'Bodoni Moda Variable', 'Source Serif 4 Variable', serif; letter-spacing: -0.02em; text-align: start; } .name.clip { font-variation-settings: 'opsz' 12; } .name:disabled { opacity: 1; }
-  .by { max-height: 100%; font-size: clamp(15px, calc(var(--spine) * 0.16), 22px); font-weight: 600; line-height: 1.3; }
+  .name { max-width: 100%; font: 640 calc(var(--spine) * 0.34)/1.16 'Bodoni Moda Variable', 'Source Serif 4 Variable', serif; letter-spacing: -0.02em; text-align: start; } .name.clip { font-variation-settings: 'opsz' 12; } .name:disabled { opacity: 1; }
+  .by { max-width: 100%; font-size: clamp(15px, calc(var(--spine) * 0.16), 22px); font-weight: 600; line-height: 1.3; }
   .line { position: absolute !important; right: 2px; top: calc(var(--spine) + 16px); bottom: 16px; display: flex; }
   .time { display: grid; justify-items: center; font: 400 15px/1.3 'Courier Prime', monospace; margin: 4px 12px 6px 0; } .all { display: none; }
   .keys { display: grid; grid-template-columns: 1fr 1fr; margin-right: 12px; } .keys button { display: grid; place-items: center; width: 40px; height: 40px; } .keys .play { grid-area: 1 / 1 / 2 / 3; width: 80px; height: 56px; background: var(--words); color: var(--field); } .keys .play:not(:disabled):hover { background: var(--words); scale: 1.04; }
@@ -81,7 +85,7 @@
 
   .flat { inset: auto 0 0; width: auto; height: var(--spine-foot); flex-direction: row; gap: 14px; padding-right: var(--edge); }
   .flat .played { transform: scaleX(var(--part)); }
-  .flat .cover { width: auto; height: 100%; aspect-ratio: 1; } .flat .song { writing-mode: horizontal-tb; margin: 0; justify-content: center; } .flat .name { max-width: 100%; font-size: 25px; } .flat .by { max-width: 100%; font-size: 16px; }
+  .flat .cover { width: auto; height: 100%; aspect-ratio: 1; } .flat .song { margin: 0; align-self: center; min-width: 0; } .flat .set { position: static; transform: none; } .flat .name { max-width: 100%; font-size: 25px; } .flat .by { max-width: 100%; font-size: 16px; }
   .flat .line { inset: auto 0 -10px calc(var(--spine-foot) + 2px); } .flat .time { display: flex; gap: 8px; margin: 0; } .flat .all { display: block; }
   .flat .keys { display: flex; align-items: center; margin: 0; } .flat .keys .play { order: 0; width: 60px; } .flat .keys button:first-child { order: -1; } .flat .words { display: flex; margin: 0; } .flat .more { display: flex; align-items: center; margin: 0; }
   .flat .volume { width: 70px; }

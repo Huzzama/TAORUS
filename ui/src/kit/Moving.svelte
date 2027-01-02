@@ -5,7 +5,7 @@
   // large player is open. Nothing is loaded before it is seen, and it is let go when its place is left.
   // `none` hears that this one has no film TAORUS can play.
   let { list, back = false, none }: { list: string; /** Lies behind the large player. */ back?: boolean; none?: () => void } = $props();
-  let box = $state<HTMLElement>(), film = $state<HTMLVideoElement>(), file = $state<string | null>(null), seen = $state(false), awake = $state(!document.hidden), plays = $state(false);
+  let box = $state<HTMLElement>(), film = $state<HTMLVideoElement>(), file = $state<string | null>(null), seen = $state(false), awake = $state(!document.hidden), plays = $state(false), failed = $state(false);
   const wanted = $derived(seen && awake && !(back && app.nowPlaying) && !app.settings.reduceMotion);
   $effect(() => {
     const o = new IntersectionObserver(([e]) => { seen = e.intersectionRatio > 0.2; }, { threshold: [0, 0.2, 0.4] });
@@ -13,7 +13,7 @@
     return () => o.disconnect();
   });
   $effect(() => {
-    if (!wanted || file) return;
+    if (!wanted || file || failed) return;
     let stale = false;
     motion(list, 800).then((f) => { if (stale) return; if (f) file = f; else none?.(); }, () => { if (!stale) none?.(); });
     return () => { stale = true; };
@@ -26,7 +26,7 @@
 <svelte:document onvisibilitychange={() => (awake = !document.hidden)} />
 
 <span bind:this={box} aria-hidden="true" data-moving>
-  {#if file && !app.settings.reduceMotion}<video bind:this={film} class={{ plays }} src={file} muted loop playsinline disablepictureinpicture preload="auto" onplaying={() => (plays = true)} onerror={() => { if (film?.getAttribute('src')) { file = null; none?.(); } }}></video>{/if}
+  {#if file && !app.settings.reduceMotion}<video bind:this={film} class={{ plays }} src={file} muted loop playsinline disablepictureinpicture preload="auto" onplaying={() => (plays = true)} onerror={() => { if (film?.getAttribute('src')) { failed = true; file = null; none?.(); } }}></video>{/if}
 </span>
 
 <style>

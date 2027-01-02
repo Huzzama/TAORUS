@@ -70,7 +70,7 @@ export function mock(): Backend {
     }
     if (r.op === 'library') {
       const tracks = r.section === 'tracks' || r.section === 'recent', kind = ({ playlists: 'playlist', albums: 'album', artists: 'artist', mixes: 'mix' } as const)[r.section as 'albums'];
-      return { ...empty, sections: [{ title: '', layout: tracks ? 'list' : 'shelf', all: null, items: list(14, (i) => (tracks ? track(i, q()) : album(i, kind))) }] };
+      return { ...empty, sections: [{ title: '', layout: tracks ? 'list' : 'shelf', all: null, items: list(params.has('many') ? 500 : 14, (i) => (tracks ? track(i, q()) : album(i, kind))) }] };
     }
     if (r.op === 'search') return { ...empty, filters: ['Top results', 'Songs', 'Albums', 'Artists', 'Playlists'].slice(active === 'tidal' ? 0 : 1).map((label) => ({ label, selected: label === 'Top results', token: label })), sections: [{ title: active === 'tidal' ? 'Top results' : 'Top result', layout: 'list', items: [album(1, active === 'tidal' ? 'artist' : 'playlist'), track(1, q()), album(3), track(6, q())], all: null }, { title: 'Tracks', layout: 'list', items: list(8, (i) => track(i, q())), all: null }] };
     return { ...empty, filters: ['Focus', 'Commute', 'Relax', 'Energise', 'Sleep'].map((label) => ({ label, selected: false, token: label })), sections: [
@@ -82,7 +82,7 @@ export function mock(): Backend {
   const emit = (p: Partial<Playback>) => { playback = { ...playback, ...p }; on.playback(playback); };
   // A busy page calls late. Real players go on meanwhile, so the time that really passed counts.
   let then = performance.now();
-  setInterval(() => { const now = performance.now(), by = (now - then) / 1000; then = now; if (playback.status === 'playing' && on) emit({ position: Math.min(playback.duration, playback.position + by) }); }, 1000);
+  setInterval(() => { const now = performance.now(), by = (now - then) / 1000; then = now; if (playback.status === 'playing' && on) { const at = playback.position + by; emit({ position: playback.repeat === 'one' && at > playback.duration ? at - playback.duration : Math.min(playback.duration, at) }); } }, 1000);
 
   let prefs = [{ title: 'Playback', items: [{ id: 'autoplay', label: 'Autoplay', detail: 'Keeps playing similar music when your queue ends.', on: true }, { id: 'normalize', label: 'Normalize volume', detail: 'Sets the same volume level for all tracks.', on: false }] }];
   return {

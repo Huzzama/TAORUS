@@ -94,7 +94,7 @@
         {#if c.repeat()}<button class="mode" {...c.repeat()}><Icon name={c.repeatIcon()} size={22} /></button>{/if}
       </div>
       <div class="line" data-stage="progress">
-        <span class="time">{clock(app.position) || '0:00'}</span>
+        <span class="time">{clock(app.shown) || '0:00'}</span>
         <Slider {...c.position()} />
         <span class="time">{clock(p.duration) || '0:00'}</span>
       </div>

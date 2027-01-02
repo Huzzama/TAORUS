@@ -3,7 +3,6 @@
   import type { Item, Page } from '../../../../shared';
   import { app } from '../../lib/app.svelte';
   import type { PageDesk } from '../../lib/pageview.svelte';
-  import { sized } from '../../lib/format';
   import ArtistBackdrop from '../../kit/ArtistBackdrop.svelte';
   import ArtistName from '../../kit/ArtistName.svelte';
   import Artwork from '../../kit/Artwork.svelte';
@@ -23,7 +22,6 @@
   const ink = $props.id();
   const matrix = $derived([1, 3, 5].map((n) => { const t = parseInt(two.tone.slice(n, n + 2), 16) / 255; return [0.2126, 0.7152, 0.0722].map((v) => (v * 1.46 * t).toFixed(4)).join(' ') + ` 0 ${(-0.13 * t).toFixed(4)}`; }).join(' ') + ' 0 0 0 1 0');
   let hero = $state<HTMLElement>(), plain = $state(false);
-  const still = $derived(extras?.photo ? null : (page?.banner ?? sized(item.artwork, 1280, false)));
   const narrow = $derived(wide < 940 || wide < tall);
   $effect(() => {
     const el = hero, small = narrow;
@@ -40,14 +38,14 @@
 <div class="hero" bind:this={hero}>
   <svg class="ink" aria-hidden="true"><filter id={ink} color-interpolation-filters="sRGB"><feColorMatrix values={matrix} /></filter></svg>
   <div class="picture" aria-hidden="true">
-    <div class="film" style:filter={plain ? null : `url(#${ink})`}>{#if extras?.photo}<ArtistBackdrop {extras} always />{:else if still}<img src={still} alt="" referrerpolicy="no-referrer" decoding="async" />{/if}</div>
+    <div class="film" style:filter={plain ? null : `url(#${ink})`}><ArtistBackdrop more={desk.more} always whole>{#snippet empty()}<!-- The dark ground and its metal are enough. -->{/snippet}</ArtistBackdrop></div>
     <i class="foot"></i>
   </div>
   <div class="name"><ArtistName {extras}><Mix text={item.title} width={wide * (narrow ? 0.9 : 0.54)} height={tall * 0.34} most={330} /></ArtistName></div>
   <div class="acts">
     {#if page && (item.play || page.header?.play || page.sections[0]?.layout === 'list')}<button class="go" onclick={() => desk.press(page)}><Icon name={here ? 'pause' : 'play'} size={24} />{here ? 'Pause' : 'Play'}</button>{/if}
     <SaveButton {item} size={24} /><button aria-label="More for {item.title}" aria-haspopup="menu" onclick={(e) => app.openMenu(e, { item })}><Icon name="more" size={24} /></button>
-    {#if extras?.photo || still}<button class="colour" aria-pressed={plain} onclick={() => (plain = !plain)}>{plain ? 'Poster colours' : 'Original picture'}</button>{/if}
+    {#if desk.more.still || extras?.motion}<button class="colour" aria-pressed={plain} onclick={() => (plain = !plain)}>{plain ? 'Poster colours' : 'Original picture'}</button>{/if}
     {#if page?.facts.length}<span class="facts">{#each page.facts.slice(0, 2) as f}<span>( {f} )</span>{/each}</span>{/if}
   </div>
   {#each records as r, n (r.id)}
@@ -69,7 +67,7 @@
 <style>
   .hero { position: relative; height: 100cqh; min-height: 560px; overflow: hidden; }
   .picture, .film, .picture i { position: absolute; inset: 0; } .picture { animation: show 600ms; } .ink { position: absolute; width: 0; height: 0; } @keyframes show { from { opacity: 0; } }
-  .film img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+  .film { --photo-top: 24%; }
   /* The picture may be bright anywhere, so what is read on it stands in shade. */
   .foot { background: linear-gradient(0deg, var(--ground) 0, transparent 26%), linear-gradient(200deg, #ffffff1a 0, transparent 42%, #0000004d 100%), linear-gradient(180deg, color-mix(in srgb, var(--ground) 72%, transparent) 0, transparent 15%), radial-gradient(74% 78% at 0 100%, color-mix(in srgb, var(--ground) 84%, transparent) 20%, transparent); }
   .name { position: absolute; left: var(--edge); bottom: calc(246px * var(--dock) + 62px); width: 58cqw; --logo-width: 52cqw; --logo-height: 34cqh; }
